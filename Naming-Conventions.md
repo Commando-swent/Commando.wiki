@@ -21,6 +21,8 @@ Examples:
 
 `docs/update-wiki`
 
+`setup/firebase`
+
 ## Prefixes
 
 ### Feature Branches
@@ -83,6 +85,22 @@ Example:
 
 `refactor/trip-repository`
 
+### Setup Branches
+
+Used for project setup, tooling, configuration, or infrastructure changes.
+
+Prefix:
+
+`setup/`
+
+Examples:
+
+`setup/firebase`
+
+`setup/ci`
+
+`setup/sonarcloud`
+
 ---
 
 # Kotlin Naming
@@ -123,13 +141,13 @@ Example:
 
 ---
 
-# Commits
+# Commit Naming
 
-Commit messages should remain short and descriptive.
+Commit messages should remain short, clear, and descriptive.
 
-The recommended format is:
+We follow a Conventional Commits-inspired format:
 
-`type: short description`
+`type: Description`
 
 Common types include:
 
@@ -142,19 +160,41 @@ Common types include:
 
 Examples:
 
-`feat: add shopping trip creation`
+`feat: Add shopping trip creation`
 
-`fix: validate empty shopping request`
+`fix: Validate empty shopping request`
 
-`test: add trip repository tests`
+`test: Add trip repository tests`
 
-`docs: update wiki architecture`
+`docs: Update architecture wiki`
 
-Commit messages should describe the change clearly enough for another developer to understand the history of the project.
+`chore: Configure Firebase`
 
-For longer commit messages:
+## Commit Message Guidelines
 
-- Keep the subject concise, ideally under 50 characters.
-- Write the subject in lowercase and in imperative form.
-- Separate the subject and body with a blank line.
-- The body should explain what changed and why it was necessary.
+- Use the imperative mood.
+- Keep the subject line concise, ideally no longer than 50 characters.
+- Capitalize the first letter of the description.
+- Use the commit body for additional explanations when needed.
+- The body should explain what changed and why.
+- Reference the related issue when relevant.
+
+Example:
+
+```text
+feat: Add shopping trip creation
+
+Allow users to create a shopping trip and store it in the repository.
+
+Closes #42
+```
+
+Avoid vague commit messages such as:
+
+`update`
+
+`changes`
+
+`fix stuff`
+
+`work`
