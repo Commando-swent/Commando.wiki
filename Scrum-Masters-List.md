@@ -15,7 +15,7 @@ This rotation ensures that each team member has the opportunity to experience th
 | **7** | **Lina** | **Marwa** |
 | **8** | **Adam** | **Momo** |
 | **9** | **Ghali** | **Ali** |
-| **10** | **Yassmine** | **Lina** |
+| **10** | **Yasmine** | **Lina** |
 
 ## Scrum Master Responsibilities
 
