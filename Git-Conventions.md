@@ -229,33 +229,3 @@ Merge
     ↓
 Delete branch
 ```
-
-Example:
-
-```bash
-git checkout main
-git pull origin main
-
-git checkout -b feature/create-shopping-trip
-
-# Make changes
-
-git add .
-git commit -m "feat: Add shopping trip creation"
-
-git push -u origin feature/create-shopping-trip
-```
-
-Before opening the Pull Request:
-
-```bash
-git checkout main
-git pull origin main
-
-git checkout feature/create-shopping-trip
-git merge main
-
-git push
-```
-
-Then create the Pull Request on GitHub, request a review, wait for CI checks to pass, and merge the PR.
