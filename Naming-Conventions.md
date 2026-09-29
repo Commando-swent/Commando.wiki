@@ -97,10 +97,6 @@ Examples:
 
 `setup/firebase`
 
-`setup/ci`
-
-`setup/sonarcloud`
-
 ---
 
 # Kotlin Naming
@@ -115,10 +111,6 @@ Examples:
 
 `ShoppingTripViewModel`
 
-`CreateTripScreen`
-
-`ShoppingRequestRepository`
-
 ## Variables and Functions
 
 Use camelCase.
@@ -126,10 +118,6 @@ Use camelCase.
 Examples:
 
 `currentUser`
-
-`createShoppingTrip()`
-
-`loadRequests()`
 
 ## Constants
 
