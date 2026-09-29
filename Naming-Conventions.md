@@ -6,6 +6,9 @@ We follow consistent Git branch naming conventions throughout the Commando proje
 
 - Branch names must use lowercase letters.
 - Words must be separated using hyphens.
+- Use only alphanumeric characters and hyphens in branch names.
+- Do not use consecutive hyphens.
+- Do not end branch names with a hyphen.
 - Branch names should remain short and descriptive.
 - Spaces and underscores should not be used.
 - The branch name should clearly indicate the purpose of the work.
@@ -148,3 +151,10 @@ Examples:
 `docs: update wiki architecture`
 
 Commit messages should describe the change clearly enough for another developer to understand the history of the project.
+
+For longer commit messages:
+
+- Keep the subject concise, ideally under 50 characters.
+- Write the subject in lowercase and in imperative form.
+- Separate the subject and body with a blank line.
+- The body should explain what changed and why it was necessary.
