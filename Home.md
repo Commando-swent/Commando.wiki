@@ -1,0 +1,20 @@
+Welcome to the Command'o wiki!
+
+This wiki contains the main decisions, conventions and protocols used by the Commando team throughout the project.
+
+Commando is an Android application designed to help students assist each other with everyday grocery shopping.
+
+A student who is already planning to go shopping can publish a shopping trip. Other students can submit shopping requests associated with that trip. The shopper can then accept requests, buy the requested items and meet the requester at an agreed handoff location.
+
+The application is developed using Kotlin, Jetpack Compose and Firebase.
+
+This wiki documents our:
+
+- development workflow
+- architecture
+- code review process
+- communication protocol
+- naming conventions
+- Pull Request conventions
+- releases
+- Scrum Master and Product Owner rotations
