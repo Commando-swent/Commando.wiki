@@ -4,14 +4,14 @@ The Scrum Master and Product Owner roles rotate between team members throughout 
 
 This rotation ensures that each team member has the opportunity to experience the different Scrum responsibilities while continuing to contribute as a developer.
 
-| Week | Scrum Master | Product Owner |
+| Sprint | Scrum Master | Product Owner |
 |---|---|---|
 | **1** | **Momo** | **Ghali** |
 | **2** | **Adam** | **Ali** |
-| **3** | **Yassmine** | **Lina** |
+| **3** | **Yasmine** | **Lina** |
 | **4** | **Marwa** | **Momo** |
 | **5** | **Ghali** | **Adam** |
-| **6** | **Ali** | **Yassmine** |
+| **6** | **Ali** | **Yasmine** |
 | **7** | **Lina** | **Marwa** |
 | **8** | **Adam** | **Momo** |
 | **9** | **Ghali** | **Ali** |
