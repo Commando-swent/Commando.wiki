@@ -14,11 +14,6 @@ Please follow the **What / Why / How** structure.
 
 Describe what this Pull Request changes.
 
-Examples:
-
-- Add the shopping trip creation screen.
-- Implement Firebase authentication.
-- Fix request validation.
 
 ## Why
 
@@ -36,12 +31,6 @@ Do not explain every line of code. Focus on the important technical decisions.
 
 Explain how the change was tested.
 
-Examples:
-
-- Unit tests
-- Instrumented tests
-- Manual UI testing
-- Firebase emulator testing
 
 ## Screenshots
 
@@ -50,10 +39,6 @@ For UI changes, screenshots should be included whenever they help reviewers unde
 ## Related Issue
 
 Reference the corresponding GitHub Issue.
-
-Example:
-
-`Closes #42`
 
 ## Notes
 
