@@ -47,7 +47,8 @@ Mention:
 - known limitations;
 - unfinished parts;
 - future work;
-- technical decisions reviewers should know about.
+- technical decisions reviewers should know about;
+- whether AI tools were used to assist with code, documentation, or design.
 
 ---
 
