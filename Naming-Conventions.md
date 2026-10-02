@@ -1,175 +1,146 @@
-# Branches
+# Naming Conventions
+
+## Branches
 
 We follow consistent Git branch naming conventions throughout the Commando project.
 
-## Basic Rules
+### Basic Rules
 
-- Branch names must use lowercase letters.
-- Words must be separated using hyphens.
-- Use only alphanumeric characters and hyphens in branch names.
-- Do not use consecutive hyphens.
-- Do not end branch names with a hyphen.
-- Branch names should remain short and descriptive.
-- Spaces and underscores should not be used.
-- The branch name should clearly indicate the purpose of the work.
+* Branch names must use lowercase letters.
+* Words must be separated using hyphens.
+* Use only alphanumeric characters and hyphens in branch names.
+* Do not use consecutive hyphens.
+* Do not end branch names with a hyphen.
+* Branch names should remain short and descriptive.
+* Spaces and underscores should not be used.
+* The branch name should clearly indicate the purpose of the work.
 
 Examples:
 
-`feature/create-shopping-trip`
+* `feature/create-shopping-trip`
+* `fix/request-validation`
+* `docs/update-readme`
+* `setup/firebase`
 
-`fix/request-validation`
+### Prefixes
 
-`docs/update-wiki`
-
-`setup/firebase`
-
-## Prefixes
-
-### Feature Branches
+#### Feature Branches
 
 Used to implement new functionality.
 
-Prefix:
+Prefix: `feature/`
 
-`feature/`
+Example: `feature/create-shopping-trip`
 
-Example:
-
-`feature/create-shopping-trip`
-
-### Fix Branches
+#### Fix Branches
 
 Used to fix bugs.
 
-Prefix:
+Prefix: `fix/`
 
-`fix/`
+Example: `fix/login-validation`
 
-Example:
-
-`fix/login-validation`
-
-### Test Branches
+#### Test Branches
 
 Used mainly for test-related changes.
 
-Prefix:
+Prefix: `test/`
 
-`test/`
+Example: `test/trip-repository`
 
-Example:
-
-`test/trip-repository`
-
-### Documentation Branches
+#### Documentation Branches
 
 Used to modify documentation.
 
-Prefix:
+Prefix: `docs/`
 
-`docs/`
+Example: `docs/update-architecture`
 
-Example:
-
-`docs/update-architecture`
-
-### Refactoring Branches
+#### Refactoring Branches
 
 Used for internal code improvements that do not introduce new functionality.
 
-Prefix:
+Prefix: `refactor/`
 
-`refactor/`
+Example: `refactor/trip-repository`
 
-Example:
-
-`refactor/trip-repository`
-
-### Setup Branches
+#### Setup Branches
 
 Used for project setup, tooling, configuration, or infrastructure changes.
 
-Prefix:
+Prefix: `setup/`
 
-`setup/`
+Example: `setup/firebase`
 
-Examples:
-
-`setup/firebase`
-
----
-
-# Kotlin Naming
+## Kotlin Naming
 
 Kotlin naming conventions should be followed throughout the application.
 
-## Classes and Composables
+Names must be meaningful: a class, function, or variable name should say what it is or what it does. Avoid unclear abbreviations.
+
+### Classes and Composables
 
 Use PascalCase.
 
-Examples:
+Example: `ShoppingTripViewModel`
 
-`ShoppingTripViewModel`
-
-## Variables and Functions
+### Variables and Functions
 
 Use camelCase.
 
-Examples:
+Example: `currentUser`
 
-`currentUser`
-
-## Constants
+### Constants
 
 Use uppercase snake case.
 
-Example:
+Example: `MAX_REQUESTS`
 
-`MAX_REQUESTS`
+## Commit Naming
 
----
+Commit messages follow the Conventional Commits specification:
 
-# Commit Naming
+```
+<type>[optional scope]: <description>
 
-Commit messages should remain short, clear, and descriptive.
+[optional body]
 
-We follow a Conventional Commits-inspired format:
+[optional footer(s)]
+```
 
-`type: Description`
+Types:
 
-Common types include:
+* `feat`: a new feature;
+* `fix`: a bug fix;
+* `docs`: documentation only;
+* `style`: formatting, no change in behavior;
+* `refactor`: restructuring code without adding a feature or fixing a bug;
+* `test`: adding or updating tests;
+* `chore`: maintenance (dependencies, build configuration, tooling).
 
-- `feat`
-- `fix`
-- `test`
-- `docs`
-- `refactor`
-- `chore`
+The scope is optional: a noun describing the section of the codebase affected, in parentheses, e.g. `auth`, `api`, `ui`.
 
 Examples:
 
-`feat: Add shopping trip creation`
+* `feat: Add shopping trip creation`
+* `fix(api): Validate empty shopping request`
+* `test: Add trip repository tests`
+* `docs: Update architecture documentation`
+* `chore: Configure Firebase`
 
-`fix: Validate empty shopping request`
+### Commit Message Guidelines
 
-`test: Add trip repository tests`
-
-`docs: Update architecture wiki`
-
-`chore: Configure Firebase`
-
-## Commit Message Guidelines
-
-- Use the imperative mood.
-- Keep the subject line concise, ideally no longer than 50 characters.
-- Capitalize the first letter of the description.
-- Use the commit body for additional explanations when needed.
-- The body should explain what changed and why.
-- Reference the related issue when relevant.
+* Use the imperative mood.
+* Keep the subject line at most 50 characters.
+* Capitalize the first letter of the description, with no period at the end.
+* Separate the subject from the body with a blank line.
+* Use the body for additional explanations when needed: what changed and why.
+* Wrap the body at 72 characters.
+* Use the footer to reference the related issue (`Closes #42`) or a breaking change (`BREAKING CHANGE: ...`).
 
 Example:
 
-```text
+```
 feat: Add shopping trip creation
 
 Allow users to create a shopping trip and store it in the repository.
@@ -179,10 +150,9 @@ Closes #42
 
 Avoid vague commit messages such as:
 
-`update`
+* `update`
+* `changes`
+* `fix stuff`
+* `work`
 
-`changes`
-
-`fix stuff`
-
-`work`
+Full rules and more examples are in the [[Git Conventions]] page.
