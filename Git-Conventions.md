@@ -13,6 +13,7 @@ The goal is to keep development organized, reduce conflicts, and make changes ea
 * Keep Pull Requests small: they are easier to review and easier to merge.
 * Push changes regularly so that work is not kept only locally.
 * All changes go through a Pull Request before being merged into `main`.
+* Delegate to tools what tools can do: formatting (ktfmt), lint and static analysis (SonarCloud) run automatically in CI.
 
 Branch naming rules are defined in the [[Naming Conventions]] wiki page.
 Commit message rules are defined in the Commits section below.
@@ -40,7 +41,13 @@ The branch name must follow the conventions defined in the [[Naming Conventions]
 
 Commits should represent meaningful units of work. Avoid very large commits containing unrelated changes.
 
-Before committing, check what changed:
+Format the code before committing, so that the CI formatting check passes:
+
+```
+./gradlew ktfmtFormat
+```
+
+Check what changed:
 
 ```
 git status
@@ -236,6 +243,8 @@ Reviewers should focus on:
 * tests;
 * possible regressions;
 * consistency with project conventions.
+
+Formatting and style are checked by CI (ktfmt, lint), not by reviewers.
 
 Review at most 200–500 lines per hour, and no more than one hour at a time.
 
