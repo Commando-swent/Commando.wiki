@@ -2,7 +2,7 @@
 
 ## Meetings
 
-Stand-up meetings take place on <DAY> and <DAY> at <TIME>, in <PLACE>, always at the same time and place.
+Stand-up meetings take place every Friday at 9:00, in room CO16.
 
 Each stand-up lasts at most 15 minutes. Each team member briefly answers three questions:
 
