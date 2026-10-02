@@ -74,6 +74,8 @@ The reviewer should check:
 * possible regressions;
 * UI consistency when relevant.
 
+Formatting and style are checked by CI (ktfmt, lint), not by reviewers.
+
 Review at most 200–500 lines per hour, and no more than one hour at a time.
 
 Reviewers should review promptly and give an explicit decision: **Comment**, **Approve**, or **Request changes**.
