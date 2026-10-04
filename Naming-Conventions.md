@@ -122,11 +122,11 @@ The scope is optional: a noun describing the section of the codebase affected, i
 
 Examples:
 
-* `feat: Add shopping trip creation`
-* `fix(api): Validate empty shopping request`
-* `test: Add trip repository tests`
-* `docs: Update architecture documentation`
-* `chore: Configure Firebase`
+* `feat: add shopping trip creation`
+* `fix(api): validate empty shopping request`
+* `test: add trip repository tests`
+* `docs: update architecture documentation`
+* `chore: configure Firebase`
 
 ### Commit Message Guidelines
 
@@ -141,7 +141,7 @@ Examples:
 Example:
 
 ```
-feat: Add shopping trip creation
+feat: add shopping trip creation
 
 Allow users to create a shopping trip and store it in the repository.
 
