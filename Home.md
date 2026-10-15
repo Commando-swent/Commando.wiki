@@ -10,7 +10,7 @@ The application is developed using Kotlin, Jetpack Compose and Firebase.
 
 ## Design
 
-The M1 app mockups are available in [Figma](https://www.figma.com/design/WPmz3r0efh7jF2BQmUTfRt/M1?node-id=0-1&p=f&t=elSITRjIE2IebziF-0).
+Project Figma: [Figma](https://www.figma.com/design/WPmz3r0efh7jF2BQmUTfRt/M1?node-id=0-1&p=f&t=elSITRjIE2IebziF-0).
 
 This wiki documents our:
 
