@@ -25,3 +25,13 @@ This wiki documents our:
 
 
 APK: https://github.com/Commando-swent/Commando/actions/runs/38857795099 
+## M1 — APK:  https://github.com/Commando-swent/Commando/actions/runs/38857795099 
+
+The M1 APK is available as a GitHub Actions artifact.
+
+- **Workflow:** CI - Test Runner
+- **Run:** #199 (main)
+- **Artifact:** `commando-apk`
+
+
+The APK is generated automatically by our CI workflow.
