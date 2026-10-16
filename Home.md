@@ -22,3 +22,6 @@ This wiki documents our:
 - Pull Request conventions
 - releases
 - Scrum Master and Product Owner rotations
+
+
+APK: https://github.com/Commando-swent/Commando/actions/runs/38857795099 
