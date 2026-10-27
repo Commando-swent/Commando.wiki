@@ -1,7 +1,12 @@
+
 # Architecture Diagram
 
-The following diagram shows the high-level architecture of the Commando application.
+The following diagram shows the high-level architecture of the Commando application, updated for Sprint 3.
 
-<a href="https://github.com/user-attachments/assets/a7ce964f-f7ef-4724-8e59-8e73df8b38cc">
-  <img width="100%" alt="Commando architecture diagram" src="https://github.com/user-attachments/assets/a7ce964f-f7ef-4724-8e59-8e73df8b38cc" />
-</a>
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/fd79fc91-e65f-4316-8fbf-963d3c2e447a"
+    alt="Commando Architecture — Sprint 3"
+    width="1000"
+  />
+</p>
