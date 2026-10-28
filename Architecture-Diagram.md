@@ -5,8 +5,10 @@ The following diagram shows the high-level architecture of the Commando applicat
 
 <p align="center">
   <img
-    src="https://github.com/user-attachments/assets/fd79fc91-e65f-4316-8fbf-963d3c2e447a"
+    src="https://github.com/user-attachments/assets/55ba656a-d078-4a05-a835-8c9b56f3934e"
     alt="Commando Architecture — Sprint 3"
     width="1000"
   />
 </p>
+
+
