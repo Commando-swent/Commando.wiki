@@ -1,12 +1,16 @@
 # Releases
 
-This page contains the stable Commando application releases produced during the semester.
+This page lists Commando milestone releases and validated test builds.
 
-Each milestone release will contain a link to the corresponding APK artifact.
+## Notification rollout — 5 November 2026
+
+APK: [Download](https://github.com/Commando-swent/Commando/actions/runs/42014865195/artifacts/13409431747)
+
+Source: `0037d16` — includes #205, #206 and #207.
 
 ## M1
 
-APK: To be added when M1 is released.
+APK: [M1 CI run — commando-apk artifact](https://github.com/Commando-swent/Commando/actions/runs/38857795099)
 
 ## M2
 
@@ -15,3 +19,5 @@ APK: To be added when M2 is released.
 ## M3
 
 APK: To be added when M3 is released.
+
+---
