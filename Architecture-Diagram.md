@@ -1,6 +1,6 @@
 # Architecture Diagram
 
-The following diagram shows the high-level architecture of the Commando application, updated for Sprint 4.
+The following diagram shows the high-level architecture of the Commando application, updated for Sprint 5.
 
 <p align="center">
   <img
