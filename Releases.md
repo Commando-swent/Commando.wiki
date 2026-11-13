@@ -14,12 +14,7 @@ APK: [M1 CI run — commando-apk artifact](https://github.com/Commando-swent/Com
 
 ## M2
 
-APK: [Download Commando-M2.apk](https://github.com/Commando-swent/Commando/actions/runs/43348346874/artifacts/14003288657)
-
-
-
-Download the APK directly above and allow installation from your browser/files app if Android asks.
-
+[Download Commando-M2.apk](https://github.com/Commando-swent/Commando/releases/download/m2/Commando-M2.apk)
 
 ## M3
 
