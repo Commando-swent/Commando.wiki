@@ -16,6 +16,8 @@ APK: [M1 CI run — commando-apk artifact](https://github.com/Commando-swent/Com
 
 [Download Commando-M2.apk](https://github.com/Commando-swent/Commando/releases/download/m2/Commando-M2.apk)
 
+Source: [CI run 43348346874](https://github.com/Commando-swent/Commando/actions/runs/43348346874)
+
 ## M3
 
 APK: To be added when M3 is released.
