@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1480" viewBox="0 0 1600 1480" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1450" viewBox="0 0 1600 1450" role="img">
 <title>Command&#x27;o - Application architecture</title><desc>MVVM runtime, account-scoped dependencies, Firebase adapters, local cache and pending negotiation integration.</desc>
-<rect width="1600" height="1480" fill="#f7f9fc"/>
+<rect width="1600" height="1450" fill="#f7f9fc"/>
 <text x="48.0" y="64.2" font-family="Arial,DejaVu Sans,sans-serif" font-size="36" font-weight="700" fill="#17243a">Command&#x27;o - Application architecture</text>
 <text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main 1ed1cd97  |  Reviewed 1 December 2026</text>
 <rect x="48" y="125" width="1504" height="125" rx="16" fill="#e7edf6" stroke="#566985" stroke-width="2"/>
@@ -50,14 +50,14 @@
 <text x="1134.0" y="1011.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">SharedPreferences: account presets</text>
 <text x="1134.0" y="1039.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Android app-language preference</text>
 <rect x="1110" y="1090" width="442" height="148" rx="16" fill="#fff4e3" stroke="#ba6a18" stroke-width="2" stroke-dasharray="9 7"/>
-<text x="1134.0" y="1130.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Not wired into main yet</text>
-<text x="1134.0" y="1163.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Negotiation contract and UI exist;</text>
-<text x="1134.0" y="1191.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">actions #519, recovery #503 and</text>
-<text x="1134.0" y="1219.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">navigation #504 remain separate.</text>
-<rect x="48" y="1310" width="1504" height="125" rx="16" fill="#eef0f5" stroke="#737b8b" stroke-width="2"/>
-<text x="72.0" y="1350.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Shared Kotlin domain models</text>
-<text x="72.0" y="1384.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Trip, Order, Product, OrderChat, OrderTerms, Payment, Refund, Rating and OrderNotification</text>
-<text x="72.0" y="1412.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Models and typed results are shared across presentation and repositories.</text>
+<text x="1134.0" y="1130.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Negotiation: not wired yet</text>
+<text x="1134.0" y="1163.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Contract + offer UI merged (#500, #516)</text>
+<text x="1134.0" y="1191.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Actions: PR #519 (open)</text>
+<text x="1134.0" y="1219.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Recovery #503, navigation #504</text>
+<rect x="48" y="1270" width="1504" height="125" rx="16" fill="#eef0f5" stroke="#737b8b" stroke-width="2"/>
+<text x="72.0" y="1310.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Shared Kotlin domain models</text>
+<text x="72.0" y="1344.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Trip, Order, Product, OrderChat, OrderTerms, Payment, Refund, Rating and OrderNotification</text>
+<text x="72.0" y="1372.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Models and typed results are shared across presentation and repositories.</text>
 <polyline points="548,250 548,290" fill="none" stroke="#53647a" stroke-width="3"/>
 <polygon points="548.0,290.0 541.9,277.4 554.1,277.4" fill="#53647a"/>
 <rect x="406.5" y="256" width="283.0" height="25" fill="#f7f9fc"/>
@@ -80,8 +80,8 @@
 <text x="411.0" y="700.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">suspend calls and repository flows</text>
 <polyline points="548,855 548,910" fill="none" stroke="#53647a" stroke-width="3"/>
 <polygon points="548.0,910.0 541.9,897.4 554.1,897.4" fill="#53647a"/>
-<rect x="442.0" y="872" width="212.0" height="25" fill="#f7f9fc"/>
-<text x="449.0" y="890.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">injected implementations</text>
+<rect x="437.5" y="872" width="221.0" height="25" fill="#f7f9fc"/>
+<text x="444.5" y="890.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Firestore implementations</text>
 <polyline points="548,1035 548,1090" fill="none" stroke="#53647a" stroke-width="3"/>
 <polygon points="548.0,1090.0 541.9,1077.4 554.1,1077.4" fill="#53647a"/>
 <rect x="350.5" y="1052" width="395.0" height="25" fill="#f7f9fc"/>
@@ -92,9 +92,11 @@
 <polygon points="1048.0,610.0 1060.6,603.9 1060.6,616.1" fill="#2563a6"/>
 <polyline points="1330,438 1330,510" fill="none" stroke="#53647a" stroke-width="3"/>
 <polygon points="1330.0,510.0 1323.9,497.4 1336.1,497.4" fill="#53647a"/>
-<polyline points="1110,775 1070,775 1070,640 1048,640" fill="none" stroke="#53647a" stroke-width="3"/>
+<polyline points="1110,770 1079,770 1079,640 1048,640" fill="none" stroke="#53647a" stroke-width="3"/>
 <polygon points="1048.0,640.0 1060.6,633.9 1060.6,646.1" fill="#53647a"/>
-<polyline points="1048,810 1090,810 1090,980 1110,980" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="1110.0,980.0 1097.4,986.1 1097.4,973.9" fill="#53647a"/>
-<text x="48.0" y="1455.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Solid arrows: calls / dependencies. Blue: observed state or cache exchange. Dashed box: pending runtime wiring.</text>
+<polyline points="960,855 960,885 1250,885 1250,910" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="1250.0,910.0 1243.9,897.4 1256.1,897.4" fill="#53647a"/>
+<rect x="1016.0" y="869" width="178.0" height="25" fill="#f7f9fc"/>
+<text x="1023.0" y="887.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">local implementation</text>
+<text x="48.0" y="1425.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Solid arrows: calls / dependencies. Blue: observed state or cache exchange. Dashed box: work not yet wired into main.</text>
 </svg>

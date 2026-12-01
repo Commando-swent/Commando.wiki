@@ -89,7 +89,7 @@ class Diagram:
 
 
 def overview():
-    d = Diagram(1480, "Command'o - Application architecture", "MVVM runtime, account-scoped dependencies, Firebase adapters, local cache and pending negotiation integration.")
+    d = Diagram(1450, "Command'o - Application architecture", "MVVM runtime, account-scoped dependencies, Firebase adapters, local cache and pending negotiation integration.")
     d.box(48, 125, 1504, 125, "Composition root and navigation", ["MainActivity  ->  CommandoApp / NavHost  ->  rememberSessionDependencies", "Account-keyed navigation graph; factories inject session-bound repositories and Android services."], "#e7edf6", "#566985")
     d.box(48, 290, 1000, 148, "View - Jetpack Compose screens", ["Authentication & profile  |  Trips, map & earnings", "Catalogue, basket & orders  |  Shopping checklist", "Chat, delays & meetups  |  Checkout  |  Inbox & ratings"], "#e4f0ff")
     d.box(48, 510, 1000, 148, "Presentation - Feature ViewModels", ["Read-only StateFlow<UiState>; user actions, loading and error state", "Session checks, lifecycle collection and confirmed-data recovery", "Auth / Trips / Map / Orders / Chat / Checkout / Notifications / Ratings"], "#fff4ce", "#ad7c13")
@@ -100,21 +100,22 @@ def overview():
     d.box(1110, 510, 442, 148, "Confirmed memory cache", ["SessionCache: per signed-in account", "Server-confirmed values + timestamp", "Closed on sign-out; process-local"], "#edf1f8", "#566985", body=19)
     d.box(1110, 730, 442, 125, "Android inputs", ["ConnectivityMonitor: a network hint", "DeviceLocationProvider: coarse fix"], "#edf1f8", "#566985", body=20)
     d.box(1110, 910, 442, 148, "Local persistence", ["SavedTripSearchRepositoryLocal", "SharedPreferences: account presets", "Android app-language preference"], "#edf1f8", "#566985", body=19)
-    d.box(1110, 1090, 442, 148, "Not wired into main yet", ["Negotiation contract and UI exist;", "actions #519, recovery #503 and", "navigation #504 remain separate."], "#fff4e3", "#ba6a18", dashed=True, body=20)
-    d.box(48, 1310, 1504, 125, "Shared Kotlin domain models", ["Trip, Order, Product, OrderChat, OrderTerms, Payment, Refund, Rating and OrderNotification", "Models and typed results are shared across presentation and repositories."], "#eef0f5", "#737b8b")
+    d.box(1110, 1090, 442, 148, "Negotiation: not wired yet", ["Contract + offer UI merged (#500, #516)", "Actions: PR #519 (open)", "Recovery #503, navigation #504"], "#fff4e3", "#ba6a18", dashed=True, body=20)
+    d.box(48, 1270, 1504, 125, "Shared Kotlin domain models", ["Trip, Order, Product, OrderChat, OrderTerms, Payment, Refund, Rating and OrderNotification", "Models and typed results are shared across presentation and repositories."], "#eef0f5", "#737b8b")
     d.arrow([(548,250),(548,290)], "routes and injected dependencies", label_at=(548,259))
     d.arrow([(1330,250),(1330,290)], "account scope", label_at=(1330,259))
     d.arrow([(310,438),(310,510)], "user actions", label_at=(310,465))
     d.arrow([(820,510),(820,438)], "observe StateFlow", color=BLUE, label_at=(820,465))
     d.arrow([(548,658),(548,730)], "suspend calls and repository flows", label_at=(548,685))
-    d.arrow([(548,855),(548,910)], "injected implementations", label_at=(548,875))
+    d.arrow([(548,855),(548,910)], "Firestore implementations", label_at=(548,875))
     d.arrow([(548,1035),(548,1090)], "Firebase SDK: reads, listeners and transactions", label_at=(548,1055))
     d.arrow([(1048,580),(1110,580)], color=BLUE)
     d.arrow([(1110,610),(1048,610)], color=BLUE)
     d.arrow([(1330,438),(1330,510)])
-    d.arrow([(1110,775),(1070,775),(1070,640),(1048,640)])
-    d.arrow([(1048,810),(1090,810),(1090,980),(1110,980)])
-    d.text(48, 1440, "Solid arrows: calls / dependencies. Blue: observed state or cache exchange. Dashed box: pending runtime wiring.", 18, color=MUTED)
+    # Android inputs feed the ViewModels; the local repository implements a data-boundary contract.
+    d.arrow([(1110,770),(1079,770),(1079,640),(1048,640)])
+    d.arrow([(960,855),(960,885),(1250,885),(1250,910)], "local implementation", label_at=(1105,872))
+    d.text(48, 1410, "Solid arrows: calls / dependencies. Blue: observed state or cache exchange. Dashed box: work not yet wired into main.", 18, color=MUTED)
     d.save("commando-architecture-overview")
 
 
@@ -134,6 +135,41 @@ def lifecycle():
     d.save("commando-order-lifecycle")
 
 
+def payments():
+    d = Diagram(1160, "Command'o - Payment and refund status", "Simulated payment and refund state machines on main, with open pull requests and planned provider work.")
+    d.text(48, 116, "Payment  (payments/{orderId})", 24, True)
+    d.text(824, 116, "Refund  (refunds/{orderId})", 24, True)
+    GREEN, RED, GREY, AMBER = ("#e5f4ed", "#28734f"), ("#fde9e7", "#b42318"), ("#eef0f5", "#737b8b"), ("#fff4e3", "#ba6a18")
+    # Payment side.
+    d.box(48, 190, 300, 100, "NO PAYMENT", ["Order ACCEPTED, unpaid"], *GREY, body=19)
+    d.box(476, 190, 300, 100, "CONFIRMED", ["Read-only; unlocks handoff"], *GREEN, body=19)
+    d.box(48, 420, 300, 100, "FAILED", ["Retry keeps the same ID"], *RED, body=19)
+    d.box(476, 420, 300, 100, "PENDING", ["Provider callback only"], *AMBER, dashed=True, body=19)
+    d.box(476, 600, 300, 100, "UNCERTAIN", ["Reconcile, never replay"], *AMBER, dashed=True, body=19)
+    d.arrow([(348,240),(476,240)], "requester pays", label_at=(412,160))
+    d.arrow([(198,290),(198,420)], "simulated failure", label_at=(198,342))
+    d.arrow([(348,450),(412,450),(412,270),(476,270)], "retry", label_at=(412,330))
+    d.arrow([(626,420),(626,290)], "trusted result", label_at=(626,342))
+    d.arrow([(476,650),(198,650),(198,520)], "reconcile to an outcome", label_at=(337,622))
+    d.box(48, 760, 728, 145, "Payment rules (main)", ["Only the requester pays, and only for an ACCEPTED order.", "Amount = persisted items + commission, immutable.", "The app writes only CONFIRMED or FAILED (simulation)."], "#edf1f8", "#566985", body=19)
+    # Refund side.
+    d.box(824, 190, 300, 100, "PAID CANCELLATION", ["Owner cancels a paid order"], *GREY, body=19)
+    d.box(1252, 190, 300, 100, "CONFIRMED", ["Unlocks cancellation"], *GREEN, body=19)
+    d.box(824, 420, 300, 100, "FAILED", ["Retry the same operation"], *RED, body=19)
+    d.box(1252, 420, 300, 100, "PENDING", ["Status reconciliation only"], *AMBER, dashed=True, body=19)
+    d.box(1252, 600, 300, 100, "UNCERTAIN", ["Reconcile, never replay"], *AMBER, dashed=True, body=19)
+    d.arrow([(1124,240),(1252,240)], "refund-{orderId}", label_at=(1188,160))
+    d.arrow([(974,290),(974,420)], "refund fails", label_at=(974,342))
+    d.arrow([(1124,450),(1188,450),(1188,270),(1252,270)], "retry", label_at=(1188,330))
+    d.arrow([(1402,420),(1402,290)], "backend result", label_at=(1402,342))
+    d.arrow([(1252,650),(974,650),(974,520)], "reconcile to an outcome", label_at=(1113,622))
+    d.box(824, 760, 728, 145, "Effect on the order (main + open PR)", ["Only a CONFIRMED refund authorizes CANCELLED.", "Lost cancellation reply: re-read the order (PR #514, open).", "Refund requests stay off until a trusted backend (#505)."], "#edf1f8", "#566985", body=19)
+    d.box(48, 945, 1504, 150, "Delivery status on 1 December 2026", ["Merged: simulated payment and rules, checkout in Order Details (#522), refund gate on cancellation (#508).", "Open PR: #514 recovers lost cancellation replies. Open issue: #420 requires a confirmed payment before handoff.", "Planned: CHF provider #484, trusted refund backend #505, provider refund outcomes #506 / #507."], "#e7edf6", "#566985", body=19)
+    d.text(48, 1115, "Green: final outcome. Red: failed, can be retried. Dashed: needs the provider or a trusted backend; not produced by the app today.", 18, color=MUTED)
+    d.save("commando-payment-refund")
+
+
 if __name__ == "__main__":
     overview()
     lifecycle()
+    payments()

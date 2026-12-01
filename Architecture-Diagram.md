@@ -59,6 +59,25 @@ Names below refer to the audited revision. The table groups related classes rath
 
 These arrows summarize status transitions, not every eligibility condition. The repository and Firestore rules also enforce persisted participant identity, trip state, revisions and payment/refund constraints. Cancelling a paid accepted order requires a confirmed refund. `REJECTED`, `CANCELLED` and `DELIVERED` are final; order history remains readable to authorized participants. Payment and refund statuses are separate state machines.
 
+## Payment and refund status
+
+[![Command'o payment and refund status](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-payment-refund.png)](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-payment-refund.svg)
+
+[Open the vector diagram](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-payment-refund.svg)
+
+Both records use the order ID (`payments/{orderId}`, `refunds/{orderId}`) and the same four statuses. The app simulates settlement, so it only writes `CONFIRMED` or `FAILED`; `PENDING` and `UNCERTAIN` (dashed) are reserved for a trusted backend or provider and are reconciled, never replayed.
+
+| Work | State on 1 December 2026 |
+| --- | --- |
+| Simulated payment, payment rules, checkout in Order Details | Merged ([#522](https://github.com/Commando-swent/Commando/pull/522)) |
+| A confirmed payment unlocks `READY_FOR_HANDOFF` when a payment exists | Merged; requiring a payment for every order is [#420](https://github.com/Commando-swent/Commando/issues/420) |
+| Only a confirmed refund authorizes cancelling a paid order | Merged ([#508](https://github.com/Commando-swent/Commando/pull/508)) |
+| Recover a lost cancellation reply by re-reading the order | Open PR [#514](https://github.com/Commando-swent/Commando/pull/514) |
+| CHF payment provider | Planned ([#484](https://github.com/Commando-swent/Commando/issues/484)) |
+| Trusted refund backend and provider refund outcomes | Planned ([#505](https://github.com/Commando-swent/Commando/issues/505), [#506](https://github.com/Commando-swent/Commando/issues/506), [#507](https://github.com/Commando-swent/Commando/issues/507)) |
+
+Refund requests from Order Details stay disabled (`supportsRefundRequests = false`) until the trusted backend from #505 exists. See [`PAYMENTS_FIRESTORE.md`](https://github.com/Commando-swent/Commando/blob/main/PAYMENTS_FIRESTORE.md) for the full contract.
+
 ## Source references and maintenance
 
 The main composition and policies were checked in:
@@ -68,13 +87,13 @@ The main composition and policies were checked in:
 - [`OrderChatViewModel.kt`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/app/src/main/java/com/commando/app/ui/chat/OrderChatViewModel.kt), [`OrdersRoutes.kt`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/app/src/main/java/com/commando/app/ui/navigation/OrdersRoutes.kt) and [`TransactionalPaymentRepository.kt`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/app/src/main/java/com/commando/app/data/repository/TransactionalPaymentRepository.kt).
 - [`Order.kt`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/app/src/main/java/com/commando/app/model/Order.kt), [`OrderRepository.kt`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/app/src/main/java/com/commando/app/data/repository/OrderRepository.kt), [`OrderDetailsViewModel.kt`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/app/src/main/java/com/commando/app/ui/orders/OrderDetailsViewModel.kt) and [`firestore.rules`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/firestore.rules).
 
-The PNG exports retain the existing wiki image paths. SVG exports can be zoomed without losing text clarity. The [editable generator](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/diagrams/render_architecture.py) produces both formats:
+The PNG exports retain the existing wiki image paths. SVG exports can be zoomed without losing text clarity. The [editable generator](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/diagrams/render_architecture.py) produces the three diagrams in both formats:
 
 ```sh
 python3 -m pip install Pillow
 python3 diagrams/render_architecture.py
 ```
 
-When updating the architecture, review the runtime wiring, update the generator's revision/date and content, regenerate both diagrams, and inspect the images before publishing. The PNG renderer uses Arial or DejaVu Sans.
+When updating the architecture, review the runtime wiring, update the generator's revision/date and content, regenerate the diagrams, and inspect the images before publishing. The PNG renderer uses Arial or DejaVu Sans.
 
-Documentation and diagrams updated with OpenAI Codex assistance and checked against the source revision linked above.
+Documentation and diagrams updated with OpenAI Codex and Claude assistance and checked against the source revision linked above. Tracked in [#527](https://github.com/Commando-swent/Commando/issues/527).

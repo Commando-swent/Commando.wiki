@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160" role="img">
+<title>Command&#x27;o - Payment and refund status</title><desc>Simulated payment and refund state machines on main, with open pull requests and planned provider work.</desc>
+<rect width="1600" height="1160" fill="#f7f9fc"/>
+<text x="48.0" y="64.2" font-family="Arial,DejaVu Sans,sans-serif" font-size="36" font-weight="700" fill="#17243a">Command&#x27;o - Payment and refund status</text>
+<text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main 1ed1cd97  |  Reviewed 1 December 2026</text>
+<text x="48.0" y="136.2" font-family="Arial,DejaVu Sans,sans-serif" font-size="24" font-weight="700" fill="#17243a">Payment  (payments/{orderId})</text>
+<text x="824.0" y="136.2" font-family="Arial,DejaVu Sans,sans-serif" font-size="24" font-weight="700" fill="#17243a">Refund  (refunds/{orderId})</text>
+<rect x="48" y="190" width="300" height="100" rx="16" fill="#eef0f5" stroke="#737b8b" stroke-width="2"/>
+<text x="72.0" y="230.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">NO PAYMENT</text>
+<text x="72.0" y="263.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Order ACCEPTED, unpaid</text>
+<rect x="476" y="190" width="300" height="100" rx="16" fill="#e5f4ed" stroke="#28734f" stroke-width="2"/>
+<text x="500.0" y="230.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">CONFIRMED</text>
+<text x="500.0" y="263.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Read-only; unlocks handoff</text>
+<rect x="48" y="420" width="300" height="100" rx="16" fill="#fde9e7" stroke="#b42318" stroke-width="2"/>
+<text x="72.0" y="460.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">FAILED</text>
+<text x="72.0" y="493.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Retry keeps the same ID</text>
+<rect x="476" y="420" width="300" height="100" rx="16" fill="#fff4e3" stroke="#ba6a18" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="500.0" y="460.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">PENDING</text>
+<text x="500.0" y="493.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Provider callback only</text>
+<rect x="476" y="600" width="300" height="100" rx="16" fill="#fff4e3" stroke="#ba6a18" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="500.0" y="640.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">UNCERTAIN</text>
+<text x="500.0" y="673.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Reconcile, never replay</text>
+<polyline points="348,240 476,240" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="476.0,240.0 463.4,246.1 463.4,233.9" fill="#53647a"/>
+<rect x="345.5" y="157" width="133.0" height="25" fill="#f7f9fc"/>
+<text x="352.5" y="175.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">requester pays</text>
+<polyline points="198,290 198,420" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="198.0,420.0 191.9,407.4 204.1,407.4" fill="#53647a"/>
+<rect x="125.5" y="339" width="145.0" height="25" fill="#f7f9fc"/>
+<text x="132.5" y="357.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">simulated failure</text>
+<polyline points="348,450 412,450 412,270 476,270" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="476.0,270.0 463.4,276.1 463.4,263.9" fill="#53647a"/>
+<rect x="387.0" y="327" width="50.0" height="25" fill="#f7f9fc"/>
+<text x="394.0" y="345.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">retry</text>
+<polyline points="626,420 626,290" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="626.0,290.0 632.1,302.6 619.9,302.6" fill="#53647a"/>
+<rect x="567.0" y="339" width="118.0" height="25" fill="#f7f9fc"/>
+<text x="574.0" y="357.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">trusted result</text>
+<polyline points="476,650 198,650 198,520" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="198.0,520.0 204.1,532.6 191.9,532.6" fill="#53647a"/>
+<rect x="234.5" y="619" width="205.0" height="25" fill="#f7f9fc"/>
+<text x="241.5" y="637.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">reconcile to an outcome</text>
+<rect x="48" y="760" width="728" height="145" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
+<text x="72.0" y="800.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Payment rules (main)</text>
+<text x="72.0" y="833.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Only the requester pays, and only for an ACCEPTED order.</text>
+<text x="72.0" y="861.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Amount = persisted items + commission, immutable.</text>
+<text x="72.0" y="889.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">The app writes only CONFIRMED or FAILED (simulation).</text>
+<rect x="824" y="190" width="300" height="100" rx="16" fill="#eef0f5" stroke="#737b8b" stroke-width="2"/>
+<text x="848.0" y="228.3" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="700" fill="#17243a">PAID CANCELLATION</text>
+<text x="848.0" y="263.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Owner cancels a paid order</text>
+<rect x="1252" y="190" width="300" height="100" rx="16" fill="#e5f4ed" stroke="#28734f" stroke-width="2"/>
+<text x="1276.0" y="230.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">CONFIRMED</text>
+<text x="1276.0" y="263.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Unlocks cancellation</text>
+<rect x="824" y="420" width="300" height="100" rx="16" fill="#fde9e7" stroke="#b42318" stroke-width="2"/>
+<text x="848.0" y="460.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">FAILED</text>
+<text x="848.0" y="493.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Retry the same operation</text>
+<rect x="1252" y="420" width="300" height="100" rx="16" fill="#fff4e3" stroke="#ba6a18" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="1276.0" y="460.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">PENDING</text>
+<text x="1276.0" y="493.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Status reconciliation only</text>
+<rect x="1252" y="600" width="300" height="100" rx="16" fill="#fff4e3" stroke="#ba6a18" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="1276.0" y="640.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">UNCERTAIN</text>
+<text x="1276.0" y="673.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Reconcile, never replay</text>
+<polyline points="1124,240 1252,240" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="1252.0,240.0 1239.4,246.1 1239.4,233.9" fill="#53647a"/>
+<rect x="1118.0" y="157" width="140.0" height="25" fill="#f7f9fc"/>
+<text x="1125.0" y="175.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">refund-{orderId}</text>
+<polyline points="974,290 974,420" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="974.0,420.0 967.9,407.4 980.1,407.4" fill="#53647a"/>
+<rect x="923.0" y="339" width="102.0" height="25" fill="#f7f9fc"/>
+<text x="930.0" y="357.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">refund fails</text>
+<polyline points="1124,450 1188,450 1188,270 1252,270" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="1252.0,270.0 1239.4,276.1 1239.4,263.9" fill="#53647a"/>
+<rect x="1163.0" y="327" width="50.0" height="25" fill="#f7f9fc"/>
+<text x="1170.0" y="345.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">retry</text>
+<polyline points="1402,420 1402,290" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="1402.0,290.0 1408.1,302.6 1395.9,302.6" fill="#53647a"/>
+<rect x="1336.5" y="339" width="131.0" height="25" fill="#f7f9fc"/>
+<text x="1343.5" y="357.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">backend result</text>
+<polyline points="1252,650 974,650 974,520" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="974.0,520.0 980.1,532.6 967.9,532.6" fill="#53647a"/>
+<rect x="1010.5" y="619" width="205.0" height="25" fill="#f7f9fc"/>
+<text x="1017.5" y="637.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">reconcile to an outcome</text>
+<rect x="824" y="760" width="728" height="145" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
+<text x="848.0" y="800.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Effect on the order (main + open PR)</text>
+<text x="848.0" y="833.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Only a CONFIRMED refund authorizes CANCELLED.</text>
+<text x="848.0" y="861.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Lost cancellation reply: re-read the order (PR #514, open).</text>
+<text x="848.0" y="889.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Refund requests stay off until a trusted backend (#505).</text>
+<rect x="48" y="945" width="1504" height="150" rx="16" fill="#e7edf6" stroke="#566985" stroke-width="2"/>
+<text x="72.0" y="985.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Delivery status on 1 December 2026</text>
+<text x="72.0" y="1018.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Merged: simulated payment and rules, checkout in Order Details (#522), refund gate on cancellation (#508).</text>
+<text x="72.0" y="1046.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Open PR: #514 recovers lost cancellation replies. Open issue: #420 requires a confirmed payment before handoff.</text>
+<text x="72.0" y="1074.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Planned: CHF provider #484, trusted refund backend #505, provider refund outcomes #506 / #507.</text>
+<text x="48.0" y="1130.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Green: final outcome. Red: failed, can be retried. Dashed: needs the provider or a trusted backend; not produced by the app today.</text>
+</svg>
