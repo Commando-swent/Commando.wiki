@@ -16,7 +16,7 @@ M2 Figma: [Figma](https://www.figma.com/design/WPmz3r0efh7jF2BQmUTfRt/M2?node-id
 This wiki documents our:
 
 - development workflow
-- architecture
+- [architecture and order lifecycle](Architecture-Diagram)
 - code review process
 - communication protocol
 - naming conventions

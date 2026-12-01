@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="850" viewBox="0 0 1600 850" role="img">
+<title>Command&#x27;o - Order status lifecycle</title><desc>Authorized order transitions, including trip-owner cancellation of accepted orders.</desc>
+<rect width="1600" height="850" fill="#f7f9fc"/>
+<text x="48.0" y="64.2" font-family="Arial,DejaVu Sans,sans-serif" font-size="36" font-weight="700" fill="#17243a">Command&#x27;o - Order status lifecycle</text>
+<text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main 1ed1cd97  |  Reviewed 1 December 2026</text>
+<rect x="48" y="180" width="280" height="110" rx="16" fill="#ffead6" stroke="#b9712b" stroke-width="2"/>
+<text x="72.0" y="220.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">PENDING</text>
+<text x="72.0" y="253.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Persisted order state</text>
+<rect x="470" y="180" width="280" height="110" rx="16" fill="#ffead6" stroke="#b9712b" stroke-width="2"/>
+<text x="494.0" y="220.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">ACCEPTED</text>
+<text x="494.0" y="253.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Persisted order state</text>
+<rect x="890" y="180" width="280" height="110" rx="16" fill="#ffead6" stroke="#b9712b" stroke-width="2"/>
+<text x="914.0" y="215.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="700" fill="#17243a">READY_FOR_HANDOFF</text>
+<text x="914.0" y="253.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Persisted order state</text>
+<rect x="1310" y="180" width="242" height="110" rx="16" fill="#e5f4ed" stroke="#28734f" stroke-width="2"/>
+<text x="1334.0" y="220.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">DELIVERED</text>
+<text x="1334.0" y="253.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Final state</text>
+<rect x="48" y="475" width="280" height="110" rx="16" fill="#e5f4ed" stroke="#28734f" stroke-width="2"/>
+<text x="72.0" y="515.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">REJECTED</text>
+<text x="72.0" y="548.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Final state</text>
+<rect x="470" y="475" width="280" height="110" rx="16" fill="#e5f4ed" stroke="#28734f" stroke-width="2"/>
+<text x="494.0" y="515.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">CANCELLED</text>
+<text x="494.0" y="548.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Final state</text>
+<polyline points="328,215 470,215" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="470.0,215.0 457.4,221.1 457.4,208.9" fill="#53647a"/>
+<rect x="334.0" y="151" width="130.0" height="25" fill="#f7f9fc"/>
+<text x="341.0" y="169.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">owner accepts</text>
+<polyline points="750,215 890,215" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="890.0,215.0 877.4,221.1 877.4,208.9" fill="#53647a"/>
+<rect x="736.5" y="151" width="167.0" height="25" fill="#f7f9fc"/>
+<text x="743.5" y="169.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">owner marks ready</text>
+<polyline points="1170,215 1310,215" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="1310.0,215.0 1297.4,221.1 1297.4,208.9" fill="#53647a"/>
+<rect x="1158.5" y="151" width="163.0" height="25" fill="#f7f9fc"/>
+<text x="1165.5" y="169.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">requester confirms</text>
+<polyline points="188,290 188,475" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="188.0,475.0 181.9,462.4 194.1,462.4" fill="#53647a"/>
+<rect x="127.5" y="362" width="121.0" height="25" fill="#f7f9fc"/>
+<text x="134.5" y="380.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">owner rejects</text>
+<polyline points="328,260 396,260 396,525 470,525" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="470.0,525.0 457.4,531.1 457.4,518.9" fill="#53647a"/>
+<rect x="310.0" y="418" width="156.0" height="25" fill="#f7f9fc"/>
+<text x="317.0" y="436.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">requester cancels</text>
+<polyline points="610,290 610,475" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="610.0,475.0 603.9,462.4 616.1,462.4" fill="#53647a"/>
+<rect x="545.5" y="362" width="129.0" height="25" fill="#f7f9fc"/>
+<text x="552.5" y="380.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">owner cancels</text>
+<rect x="48" y="650" width="1504" height="140" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
+<text x="72.0" y="690.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Transitions remain subject to persisted authorization and eligibility</text>
+<text x="72.0" y="723.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Trip state, participant identity and payment/refund rules are checked independently of this simplified graph.</text>
+<text x="72.0" y="751.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Cancelling a paid accepted order requires a confirmed refund. Final orders retain their readable history.</text>
+<text x="72.0" y="779.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Payment and refund statuses are separate state machines; the current payment backend simulates settlement.</text>
+<text x="48.0" y="828.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Source: OrderStatus, OrderRepository, OrderDetailsViewModel and firestore.rules on the revision above.</text>
+</svg>
