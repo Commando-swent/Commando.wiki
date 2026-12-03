@@ -28,15 +28,15 @@ def font(size, bold=False):
 
 
 class Diagram:
-    def __init__(self, height, title, description):
-        self.width, self.height = 1600, height
+    def __init__(self, height, title, description, width=1600, revision=None, reviewed=None):
+        self.width, self.height = width, height
         self.image = Image.new("RGB", (self.width, height), "#f7f9fc")
         self.draw = ImageDraw.Draw(self.image)
-        self.svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="{height}" viewBox="0 0 1600 {height}" role="img">',
+        self.svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
                     f'<title>{escape(title)}</title><desc>{escape(description)}</desc>',
-                    f'<rect width="1600" height="{height}" fill="#f7f9fc"/>']
+                    f'<rect width="{width}" height="{height}" fill="#f7f9fc"/>']
         self.text(48, 34, title, 36, True)
-        self.text(48, 85, f"Runtime on main {COMMIT[:8]}  |  Reviewed {REVIEW_DATE}", 19, color=MUTED)
+        self.text(48, 85, f"Runtime on main {(revision or COMMIT)[:8]}  |  Reviewed {reviewed or REVIEW_DATE}", 19, color=MUTED)
 
     def text(self, x, y, text, size=21, bold=False, color=INK, center=False):
         f = font(size, bold)
@@ -169,7 +169,72 @@ def payments():
     d.save("commando-payment-refund")
 
 
+FULL_COMMIT = "02100946"
+FULL_DATE = "3 December 2026"
+
+
+def full_app():
+    """Every feature area, from its ViewModels to its Firestore data and backend services."""
+    d = Diagram(1830, "Command'o - Whole-app architecture by feature",
+                "Feature areas from Compose screens and ViewModels to repositories, Firestore collections, Cloud Functions and Stripe.",
+                width=2400, revision=FULL_COMMIT, reviewed=FULL_DATE)
+    d.box(48, 125, 2304, 105, "Composition root", ["MainActivity  ->  CommandoApp (NavHost, CommandoScreens)  ->  rememberSessionDependencies: account-keyed graph, session-bound repositories, Android services"], "#e7edf6", "#566985", body=19)
+    lanes = [
+        ("Account & profile",
+         ["Auth, PasswordReset", "VerifyEmail, Session", "Profile, PublicName(Writes)", "UsualDeliveryLocation", "PayoutOnboarding"],
+         ["AuthRepositoryFirebase", "ProfilePhoto, PublicProfile", "UsualDeliveryLocation", "PayoutOnboarding (callable)"],
+         ["Firebase Auth (EPFL only)", "publicProfiles, profilePhotos", "stripeBeneficiaries", "fn startStripeOnboarding", "fn getStripeOnboardingStatus"]),
+        ("Trips, discovery & map",
+         ["Home, AvailableTrips", "TripLocationFilter", "SavedTripSearch", "CreateTrip, MyTrips", "TripDetails, TripEarnings", "TripMap, LiveMap, MapLocation", "PositionSharing, OrderTracking"],
+         ["TripRepositoryFirestore", "SavedTripSearch (local)", "CommandoPositionRepository", "DeviceLocationProvider"],
+         ["trips, discovery, viewers", "tripOrderCounterWrites", "commandoPositions", "SharedPreferences presets"]),
+        ("Catalogue & orders",
+         ["Catalogue, ReviewOrder", "MyOrders, IncomingOrders", "OrderDetails, SessionOrder", "ShoppingChecklist"],
+         ["ProductRepositoryFirestore", "OrderRepositoryFirestore", "ShoppingChecklistRepository", "SubstitutionRepository"],
+         ["stores/{id}/products", "users/{id}/favourites", "orders", "orders/* substitutions", "shoppingChecklists"]),
+        ("Negotiation & payments",
+         ["OrderNegotiation", "Checkout", "Order Details payment", "and refund state"],
+         ["OrderNegotiationRepository", "  (adapter pending: #551)", "PaymentRepositoryFirestore", "TransactionalPaymentRepo"],
+         ["payments, refunds", "stripePayments", "fn startStripePayment", "fn getStripePaymentStatus", "fn stripePaymentWebhook"]),
+        ("Chat, delays & meetups",
+         ["OrderChat", "MeetupActions", "Delay messages"],
+         ["OrderChatRepositoryFirestore"],
+         ["orders/{id}/messages", "Meetup proposals", "(location, time, answer)"]),
+        ("Notifications & ratings",
+         ["Notifications (inbox)", "TripRating", "Order Details rating"],
+         ["NotificationRepository", "RatingRepositoryFirestore"],
+         ["orderEvents", "users/*/notifications", "users/*/preferences", "ratings, ratingSummaries", "reliabilitySummaries"]),
+    ]
+    w, gap = 364, 24
+    for i, (name, ui, repo, data) in enumerate(lanes):
+        x = 48 + i * (w + gap)
+        cx = x + w // 2
+        d.box(x, 290, w, 280, name, ui, "#e4f0ff", body=18)
+        d.box(x, 630, w, 190, "Repositories", repo, "#ffead6", "#b9712b", body=18)
+        d.box(x, 880, w, 250, "Firestore and backend", data, "#e5f4ed", "#28734f", body=18)
+        d.arrow([(cx, 230), (cx, 290)])
+        d.arrow([(cx, 570), (cx, 630)], "calls" if i == 0 else None, label_at=(cx, 588))
+        d.arrow([(cx, 820), (cx, 880)], "SDK / callable" if i == 0 else None, label_at=(cx, 838))
+    platform = [
+        ("Firebase Authentication", ["Email/password and Google", "Verified @epfl.ch only"]),
+        ("Cloud Firestore + rules", ["firestore.rules authorizes", "every read and write"]),
+        ("Cloud Functions (europe-west6)", ["6 Stripe functions", "Webhook writes CONFIRMED"]),
+        ("Stripe sandbox", ["Connect onboarding, CHF", "Card / TWINT intents"]),
+        ("Android platform", ["Connectivity, coarse location", "SharedPreferences, locale"]),
+    ]
+    pw = (2304 - 4 * gap) // 5
+    for i, (name, lines) in enumerate(platform):
+        d.box(48 + i * (pw + gap), 1190, pw, 125, name, lines, "#eef0f5", "#737b8b", body=18)
+    d.arrow([(1200, 1130), (1200, 1190)], "all feature data goes through these services", label_at=(1200, 1148))
+    d.box(48, 1375, 1140, 185, "Session, cache and offline (cross-cutting)", ["SessionGuard: no late result crosses accounts", "SessionCache: server-confirmed values in memory", "FirestoreWriteGate + cache purge on sign-out", "ConnectivityMonitor: a network hint, not a proof"], "#edf1f8", "#566985", body=18)
+    d.box(1212, 1375, 1140, 185, "Shared domain models (model/)", ["Trip, Order, Product, OrderTerms, OrderNegotiation", "Payment, Refund, Rating, Substitution, OrderNotification", "Typed results: Order/Trip/Product/Rating/PaymentResult", "(one generic Result type is still to do: M2 feedback)"], "#eef0f5", "#737b8b", body=18)
+    d.box(48, 1610, 2304, 160, "Planned in Sprint 9 - not on main yet", ["Negotiation adapter #551  |  Stripe checkout on Android #486  |  Refund backend and outcomes #505-#507  |  Substitution UI #490", "Multi-store trips #569  |  Receipts and final amount #572  |  Commando payouts #571  |  Arrival and order problems #573", "Offline shopping and private handoff details #574  |  Unpaid-order expiry and received reviews #570  |  Shared contracts #568"], "#fff4e3", "#ba6a18", dashed=True, body=19)
+    d.text(48, 1792, "Blue: screens and their ViewModels (read-only StateFlow). Orange: repository contracts and adapters. Green: persisted data and backend. Dashed: planned work, not wired into main.", 18, color=MUTED)
+    d.save("commando-architecture-full")
+
+
 if __name__ == "__main__":
     overview()
     lifecycle()
     payments()
+    full_app()

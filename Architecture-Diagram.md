@@ -13,6 +13,19 @@ Reviewed **1 December 2026**, against [`main` at `1ed1cd97`](https://github.com/
 - **Data:** Firebase adapters implement the repository contracts. Shared mapping/error helpers and transactions/listeners support the feature repositories. Domain models and typed results are shared across layers.
 - **Composition:** `MainActivity` hosts `CommandoApp`; its account-keyed navigation graph and `rememberSessionDependencies` inject the dependencies. Tests can replace the factories with isolated implementations.
 
+## Whole-app architecture by feature
+
+[![Command'o whole-app architecture by feature](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-full.png)](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-full.svg)
+
+[Open the vector diagram](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-full.svg) · [Download PNG](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-full.png)
+
+Reviewed **3 December 2026** against [`main` at `02100946`](https://github.com/Commando-swent/Commando/tree/02100946). Each column follows one feature area from its screens and ViewModels to its repositories, then to the Firestore collections, Cloud Functions and services it uses.
+
+- **Six feature areas:** account and profile; trips, discovery and map; catalogue and orders; negotiation and payments; chat, delays and meetups; notifications and ratings.
+- **Backend:** Firebase Authentication (verified `@epfl.ch` accounts), Cloud Firestore with `firestore.rules`, six Stripe Cloud Functions in `europe-west6` and a Stripe sandbox (Connect onboarding, CHF card and TWINT intents).
+- **On main today:** Android calls the onboarding functions; checkout still uses `TransactionalPaymentRepository`. The negotiation UI is wired, but its Firestore adapter is #551.
+- **Dashed box:** Sprint 9 work that is not on `main` yet. Regenerate this diagram once it is merged.
+
 ## Runtime modules
 
 Names below refer to the audited revision. The table groups related classes rather than reproducing every screen or ViewModel.
@@ -87,7 +100,7 @@ The main composition and policies were checked in:
 - [`OrderChatViewModel.kt`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/app/src/main/java/com/commando/app/ui/chat/OrderChatViewModel.kt), [`OrdersRoutes.kt`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/app/src/main/java/com/commando/app/ui/navigation/OrdersRoutes.kt) and [`TransactionalPaymentRepository.kt`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/app/src/main/java/com/commando/app/data/repository/TransactionalPaymentRepository.kt).
 - [`Order.kt`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/app/src/main/java/com/commando/app/model/Order.kt), [`OrderRepository.kt`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/app/src/main/java/com/commando/app/data/repository/OrderRepository.kt), [`OrderDetailsViewModel.kt`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/app/src/main/java/com/commando/app/ui/orders/OrderDetailsViewModel.kt) and [`firestore.rules`](https://github.com/Commando-swent/Commando/blob/1ed1cd97161b2c1682a0a63095867b073e43ab53/firestore.rules).
 
-The PNG exports retain the existing wiki image paths. SVG exports can be zoomed without losing text clarity. The [editable generator](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/diagrams/render_architecture.py) produces the three diagrams in both formats:
+The PNG exports retain the existing wiki image paths. SVG exports can be zoomed without losing text clarity. The [editable generator](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/diagrams/render_architecture.py) produces the four diagrams in both formats:
 
 ```sh
 python3 -m pip install Pillow
