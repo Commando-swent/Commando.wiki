@@ -2,6 +2,12 @@
 
 This page lists Commando milestone releases and validated test builds.
 
+## Rules rollout — 3 December 2026
+
+APK: [Download](https://github.com/Commando-swent/Commando/actions/runs/47145685687/artifacts/15747116498)
+
+Source: `0210094` — app and Firestore rules of `main`, deployed to `command-o` on 3 December (includes #529, #543 and #490 parts 1a–1c). Writing in the app now requires a verified `@epfl.ch` account.
+
 ## Notification rollout — 5 November 2026
 
 APK: [Download](https://github.com/Commando-swent/Commando/actions/runs/42014865195/artifacts/13409431747)
