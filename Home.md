@@ -17,6 +17,7 @@ This wiki documents our:
 
 - development workflow
 - [architecture and order lifecycle](Architecture-Diagram)
+- [orders and user interactions](Orders-and-User-Interactions)
 - [authentication and offline architecture](Authentication-and-Offline-Architecture)
 - code review process
 - communication protocol
