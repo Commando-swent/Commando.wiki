@@ -41,6 +41,8 @@ A requester chooses a published trip, builds the order, reviews its products and
 | ACCEPTED | Cancel accepted order | Trip owner | CANCELLED |
 | READY_FOR_HANDOFF | Confirm receipt | Requester | DELIVERED |
 
+[![Order status lifecycle](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-order-lifecycle.png)](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-order-lifecycle.svg)
+
 These are the only status edges. REJECTED, CANCELLED and DELIVERED are final. The requester cannot use pending-order cancellation after acceptance, and a ready order cannot be cancelled through the accepted-order path. Actor checks also apply to repeated operations and conflict reads.
 
 An authorized repeated action whose target is already stored returns the confirmed result without publishing another event or changing counters again. A competing transition is reported with the persisted order. Ready-for-handoff is distinct from delivery: only the requester confirms receipt.

@@ -1,102 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1450" viewBox="0 0 1600 1450" role="img">
-<title>Command&#x27;o - Application architecture</title><desc>MVVM runtime, account-scoped dependencies, Firebase adapters, local cache and pending negotiation integration.</desc>
-<rect width="1600" height="1450" fill="#f7f9fc"/>
-<text x="48.0" y="64.2" font-family="Arial,DejaVu Sans,sans-serif" font-size="36" font-weight="700" fill="#17243a">Command&#x27;o - Application architecture</text>
-<text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main 1ed1cd97  |  Reviewed 1 December 2026</text>
-<rect x="48" y="125" width="1504" height="125" rx="16" fill="#e7edf6" stroke="#566985" stroke-width="2"/>
-<text x="72.0" y="165.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Composition root and navigation</text>
-<text x="72.0" y="199.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">MainActivity  -&gt;  CommandoApp / NavHost  -&gt;  rememberSessionDependencies</text>
-<text x="72.0" y="227.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Account-keyed navigation graph; factories inject session-bound repositories and Android services.</text>
-<rect x="48" y="290" width="1000" height="148" rx="16" fill="#e4f0ff" stroke="#2563a6" stroke-width="2"/>
-<text x="72.0" y="330.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">View - Jetpack Compose screens</text>
-<text x="72.0" y="364.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Authentication &amp; profile  |  Trips, map &amp; earnings</text>
-<text x="72.0" y="392.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Catalogue, basket &amp; orders  |  Shopping checklist</text>
-<text x="72.0" y="420.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Chat, delays &amp; meetups  |  Checkout  |  Inbox &amp; ratings</text>
-<rect x="48" y="510" width="1000" height="148" rx="16" fill="#fff4ce" stroke="#ad7c13" stroke-width="2"/>
-<text x="72.0" y="550.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Presentation - Feature ViewModels</text>
-<text x="72.0" y="584.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Read-only StateFlow&lt;UiState&gt;; user actions, loading and error state</text>
-<text x="72.0" y="612.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Session checks, lifecycle collection and confirmed-data recovery</text>
-<text x="72.0" y="640.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Auth / Trips / Map / Orders / Chat / Checkout / Notifications / Ratings</text>
-<rect x="48" y="730" width="1000" height="125" rx="16" fill="#ffead6" stroke="#b9712b" stroke-width="2"/>
-<text x="72.0" y="770.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Data boundary - Repository interfaces</text>
-<text x="72.0" y="804.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Auth, Trip, Product, Order, Chat, Checklist, Payment, Rating, Notification</text>
-<text x="72.0" y="832.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">ProfilePhoto, PublicProfile, CommandoPosition and SavedTripSearch</text>
-<rect x="48" y="910" width="1000" height="125" rx="16" fill="#ffead6" stroke="#b9712b" stroke-width="2"/>
-<text x="72.0" y="950.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Firebase implementations</text>
-<text x="72.0" y="984.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">AuthRepositoryFirebase and *RepositoryFirestore adapters</text>
-<text x="72.0" y="1012.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Transactions, snapshot listeners, mapping and shared error handling</text>
-<rect x="48" y="1090" width="1000" height="148" rx="16" fill="#e5f4ed" stroke="#28734f" stroke-width="2"/>
-<text x="72.0" y="1130.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Firebase services and authorization</text>
-<text x="72.0" y="1163.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Firebase Authentication: email/password and Google credentials</text>
-<text x="72.0" y="1191.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Cloud Firestore: trips, products, orders/messages, events, profiles,</text>
-<text x="72.0" y="1219.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">positions, ratings, payments and refunds; firestore.rules authorizes access.</text>
-<rect x="1110" y="290" width="442" height="148" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
-<text x="1134.0" y="330.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Session identity</text>
-<text x="1134.0" y="363.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">SessionViewModel / SessionGuard</text>
-<text x="1134.0" y="391.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Repositories bound to one account</text>
-<text x="1134.0" y="419.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Late results cannot cross accounts</text>
-<rect x="1110" y="510" width="442" height="148" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
-<text x="1134.0" y="550.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Confirmed memory cache</text>
-<text x="1134.0" y="583.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">SessionCache: per signed-in account</text>
-<text x="1134.0" y="611.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Server-confirmed values + timestamp</text>
-<text x="1134.0" y="639.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Closed on sign-out; process-local</text>
-<rect x="1110" y="730" width="442" height="125" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
-<text x="1134.0" y="770.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Android inputs</text>
-<text x="1134.0" y="803.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">ConnectivityMonitor: a network hint</text>
-<text x="1134.0" y="831.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">DeviceLocationProvider: coarse fix</text>
-<rect x="1110" y="910" width="442" height="148" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
-<text x="1134.0" y="950.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Local persistence</text>
-<text x="1134.0" y="983.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">SavedTripSearchRepositoryLocal</text>
-<text x="1134.0" y="1011.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">SharedPreferences: account presets</text>
-<text x="1134.0" y="1039.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Android app-language preference</text>
-<rect x="1110" y="1090" width="442" height="148" rx="16" fill="#fff4e3" stroke="#ba6a18" stroke-width="2" stroke-dasharray="9 7"/>
-<text x="1134.0" y="1130.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Negotiation: not wired yet</text>
-<text x="1134.0" y="1163.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Contract + offer UI merged (#500, #516)</text>
-<text x="1134.0" y="1191.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Actions: PR #519 (open)</text>
-<text x="1134.0" y="1219.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Recovery #503, navigation #504</text>
-<rect x="48" y="1270" width="1504" height="125" rx="16" fill="#eef0f5" stroke="#737b8b" stroke-width="2"/>
-<text x="72.0" y="1310.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Shared Kotlin domain models</text>
-<text x="72.0" y="1344.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Trip, Order, Product, OrderChat, OrderTerms, Payment, Refund, Rating and OrderNotification</text>
-<text x="72.0" y="1372.6" font-family="Arial,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#17243a">Models and typed results are shared across presentation and repositories.</text>
-<polyline points="548,250 548,290" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="548.0,290.0 541.9,277.4 554.1,277.4" fill="#53647a"/>
-<rect x="406.5" y="256" width="283.0" height="25" fill="#f7f9fc"/>
-<text x="413.5" y="274.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">routes and injected dependencies</text>
-<polyline points="1330,250 1330,290" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="1330.0,290.0 1323.9,277.4 1336.1,277.4" fill="#53647a"/>
-<rect x="1265.0" y="256" width="130.0" height="25" fill="#f7f9fc"/>
-<text x="1272.0" y="274.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">account scope</text>
-<polyline points="310,438 310,510" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="310.0,510.0 303.9,497.4 316.1,497.4" fill="#53647a"/>
-<rect x="254.5" y="462" width="111.0" height="25" fill="#f7f9fc"/>
-<text x="261.5" y="480.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">user actions</text>
-<polyline points="820,510 820,438" fill="none" stroke="#2563a6" stroke-width="3"/>
-<polygon points="820.0,438.0 826.1,450.6 813.9,450.6" fill="#2563a6"/>
-<rect x="738.5" y="462" width="163.0" height="25" fill="#f7f9fc"/>
-<text x="745.5" y="480.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#2563a6">observe StateFlow</text>
-<polyline points="548,658 548,730" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="548.0,730.0 541.9,717.4 554.1,717.4" fill="#53647a"/>
-<rect x="404.0" y="682" width="288.0" height="25" fill="#f7f9fc"/>
-<text x="411.0" y="700.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">suspend calls and repository flows</text>
-<polyline points="548,855 548,910" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="548.0,910.0 541.9,897.4 554.1,897.4" fill="#53647a"/>
-<rect x="437.5" y="872" width="221.0" height="25" fill="#f7f9fc"/>
-<text x="444.5" y="890.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Firestore implementations</text>
-<polyline points="548,1035 548,1090" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="548.0,1090.0 541.9,1077.4 554.1,1077.4" fill="#53647a"/>
-<rect x="350.5" y="1052" width="395.0" height="25" fill="#f7f9fc"/>
-<text x="357.5" y="1070.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Firebase SDK: reads, listeners and transactions</text>
-<polyline points="1048,580 1110,580" fill="none" stroke="#2563a6" stroke-width="3"/>
-<polygon points="1110.0,580.0 1097.4,586.1 1097.4,573.9" fill="#2563a6"/>
-<polyline points="1110,610 1048,610" fill="none" stroke="#2563a6" stroke-width="3"/>
-<polygon points="1048.0,610.0 1060.6,603.9 1060.6,616.1" fill="#2563a6"/>
-<polyline points="1330,438 1330,510" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="1330.0,510.0 1323.9,497.4 1336.1,497.4" fill="#53647a"/>
-<polyline points="1110,770 1079,770 1079,640 1048,640" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="1048.0,640.0 1060.6,633.9 1060.6,646.1" fill="#53647a"/>
-<polyline points="960,855 960,885 1250,885 1250,910" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="1250.0,910.0 1243.9,897.4 1256.1,897.4" fill="#53647a"/>
-<rect x="1016.0" y="869" width="178.0" height="25" fill="#f7f9fc"/>
-<text x="1023.0" y="887.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">local implementation</text>
-<text x="48.0" y="1425.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Solid arrows: calls / dependencies. Blue: observed state or cache exchange. Dashed box: work not yet wired into main.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1270" viewBox="0 0 1600 1270" role="img">
+<title>Command&#x27;o - Architecture and connections</title><desc>Android app components, Firebase and Stripe services, and what each connection uses.</desc>
+<rect width="1600" height="1270" fill="#f7f9fc"/>
+<text x="48.0" y="64.2" font-family="Arial,DejaVu Sans,sans-serif" font-size="36" font-weight="700" fill="#17243a">Command&#x27;o - Architecture and connections</text>
+<text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main 39e3f8dd  |  Reviewed 4 December 2026</text>
+<rect x="48" y="130" width="1504" height="740" rx="16" fill="#f3f6fb" stroke="#566985" stroke-width="2"/>
+<text x="72.0" y="170.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Android app  (Kotlin, Jetpack Compose, MVVM)</text>
+<rect x="88" y="190" width="612" height="100" rx="16" fill="#e7edf6" stroke="#566985" stroke-width="2"/>
+<text x="112.0" y="230.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Composition root</text>
+<text x="112.0" y="263.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">CommandoApp (NavHost) + per-account dependencies</text>
+<rect x="88" y="360" width="612" height="95" rx="16" fill="#e4f0ff" stroke="#2563a6" stroke-width="2"/>
+<text x="112.0" y="400.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Compose screens</text>
+<text x="112.0" y="433.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Feature screens and shared components</text>
+<rect x="88" y="525" width="612" height="95" rx="16" fill="#fff4ce" stroke="#ad7c13" stroke-width="2"/>
+<text x="112.0" y="565.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">ViewModels</text>
+<text x="112.0" y="598.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">One per feature, read-only StateFlow state</text>
+<rect x="88" y="690" width="612" height="130" rx="16" fill="#ffead6" stroke="#b9712b" stroke-width="2"/>
+<text x="112.0" y="730.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Repositories</text>
+<text x="112.0" y="763.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Interfaces + Firestore and callable adapters</text>
+<text x="112.0" y="791.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Fakes replace them in tests</text>
+<rect x="790" y="190" width="360" height="100" rx="16" fill="#f1ecfb" stroke="#6a4fb3" stroke-width="2"/>
+<text x="814.0" y="230.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Stripe PaymentSheet</text>
+<text x="814.0" y="262.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Card / TWINT entry, Android SDK</text>
+<rect x="790" y="360" width="360" height="120" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
+<text x="814.0" y="400.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Android services</text>
+<text x="814.0" y="432.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Connectivity (network hint)</text>
+<text x="814.0" y="460.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Location (coarse, one-shot)</text>
+<rect x="790" y="525" width="360" height="120" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
+<text x="814.0" y="565.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">SessionCache</text>
+<text x="814.0" y="597.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Server-confirmed values</text>
+<text x="814.0" y="625.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">in memory, one account</text>
+<rect x="790" y="690" width="360" height="130" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
+<text x="814.0" y="730.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Local storage</text>
+<text x="814.0" y="762.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">SharedPreferences (presets)</text>
+<text x="814.0" y="790.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Firestore offline cache</text>
+<rect x="48" y="960" width="320" height="125" rx="16" fill="#e5f4ed" stroke="#28734f" stroke-width="2"/>
+<text x="72.0" y="1000.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Firebase Auth</text>
+<text x="72.0" y="1032.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Email/password, Google</text>
+<text x="72.0" y="1060.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Verified @epfl.ch token</text>
+<rect x="398" y="960" width="350" height="125" rx="16" fill="#e5f4ed" stroke="#28734f" stroke-width="2"/>
+<text x="422.0" y="1000.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Cloud Firestore</text>
+<text x="422.0" y="1032.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Trips, orders, chat, payments</text>
+<text x="422.0" y="1060.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">firestore.rules on each request</text>
+<rect x="778" y="960" width="350" height="125" rx="16" fill="#e5f4ed" stroke="#28734f" stroke-width="2"/>
+<text x="802.0" y="1000.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Cloud Functions</text>
+<text x="802.0" y="1032.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">13 functions, europe-west6</text>
+<text x="802.0" y="1060.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Terms, payments, refunds</text>
+<rect x="1232" y="960" width="320" height="125" rx="16" fill="#f1ecfb" stroke="#6a4fb3" stroke-width="2"/>
+<text x="1256.0" y="1000.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Stripe (sandbox)</text>
+<text x="1256.0" y="1032.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Connect accounts, CHF</text>
+<text x="1256.0" y="1060.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">PaymentIntents, refunds</text>
+<polyline points="394,290 394,360" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="394.0,360.0 387.9,347.4 400.1,347.4" fill="#53647a"/>
+<rect x="284.0" y="311" width="220.0" height="25" fill="#f7f9fc"/>
+<text x="291.0" y="329.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">routes + injected factories</text>
+<polyline points="230,455 230,525" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="230.0,525.0 223.9,512.4 236.1,512.4" fill="#53647a"/>
+<rect x="174.5" y="476" width="111.0" height="25" fill="#f7f9fc"/>
+<text x="181.5" y="494.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">user actions</text>
+<polyline points="560,525 560,455" fill="none" stroke="#2563a6" stroke-width="3"/>
+<polygon points="560.0,455.0 566.1,467.6 553.9,467.6" fill="#2563a6"/>
+<rect x="472.5" y="476" width="175.0" height="25" fill="#f7f9fc"/>
+<text x="479.5" y="494.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#2563a6">StateFlow&lt;UiState&gt;</text>
+<polyline points="394,620 394,690" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="394.0,690.0 387.9,677.4 400.1,677.4" fill="#53647a"/>
+<rect x="308.5" y="641" width="171.0" height="25" fill="#f7f9fc"/>
+<text x="315.5" y="659.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">suspend calls, Flow</text>
+<polyline points="790,420 745,420 745,560 700,560" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="700.0,560.0 712.6,553.9 712.6,566.1" fill="#53647a"/>
+<polyline points="700,590 790,590" fill="none" stroke="#2563a6" stroke-width="3"/>
+<polygon points="790.0,590.0 777.4,596.1 777.4,583.9" fill="#2563a6"/>
+<polyline points="790,610 700,610" fill="none" stroke="#2563a6" stroke-width="3"/>
+<polygon points="700.0,610.0 712.6,603.9 712.6,616.1" fill="#2563a6"/>
+<polyline points="700,755 790,755" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="790.0,755.0 777.4,761.1 777.4,748.9" fill="#53647a"/>
+<polyline points="650,360 650,325 970,325 970,290" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="970.0,290.0 976.1,302.6 963.9,302.6" fill="#53647a"/>
+<rect x="755.0" y="311" width="110.0" height="25" fill="#f7f9fc"/>
+<text x="762.0" y="329.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">client secret</text>
+<polyline points="208,820 208,960" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="208.0,960.0 201.9,947.4 214.1,947.4" fill="#53647a"/>
+<rect x="161.5" y="897" width="93.0" height="25" fill="#f7f9fc"/>
+<text x="168.5" y="915.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Auth SDK</text>
+<polyline points="560,820 560,960" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="560.0,960.0 553.9,947.4 566.1,947.4" fill="#53647a"/>
+<rect x="496.5" y="897" width="127.0" height="25" fill="#f7f9fc"/>
+<text x="503.5" y="915.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Firestore SDK</text>
+<polyline points="680,820 680,860 953,860 953,960" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="953.0,960.0 946.9,947.4 959.1,947.4" fill="#53647a"/>
+<rect x="839.5" y="897" width="227.0" height="25" fill="#f7f9fc"/>
+<text x="846.5" y="915.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">HTTPS callable + ID token</text>
+<polyline points="1150,240 1392,240 1392,960" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="1392.0,960.0 1385.9,947.4 1398.1,947.4" fill="#53647a"/>
+<rect x="1290.0" y="597" width="204.0" height="25" fill="#f7f9fc"/>
+<text x="1297.0" y="615.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">confirm with Stripe SDK</text>
+<polyline points="1128,1000 1232,1000" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="1232.0,1000.0 1219.4,1006.1 1219.4,993.9" fill="#53647a"/>
+<rect x="1158.5" y="967" width="43.0" height="25" fill="#f7f9fc"/>
+<text x="1165.5" y="985.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">API</text>
+<polyline points="1232,1050 1128,1050" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="1128.0,1050.0 1140.6,1043.9 1140.6,1056.1" fill="#53647a"/>
+<rect x="1137.0" y="1055" width="86.0" height="25" fill="#f7f9fc"/>
+<text x="1144.0" y="1073.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">webhook</text>
+<polyline points="953,1085 953,1135 573,1135 573,1085" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="573.0,1085.0 579.1,1097.6 566.9,1097.6" fill="#53647a"/>
+<rect x="541.0" y="1121" width="444.0" height="25" fill="#f7f9fc"/>
+<text x="548.0" y="1139.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Admin SDK: trusted writes (payments, refunds, terms)</text>
+<text x="48.0" y="1205.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Grey arrows: calls and data. Blue: observed state and cache exchange. Each component appears once; the table below lists what each connection carries.</text>
+<text x="48.0" y="1233.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Firestore rules and the callables both check the caller&#x27;s Firebase ID token (verified @epfl.ch account).</text>
 </svg>
