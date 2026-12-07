@@ -9,8 +9,8 @@ import math
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMIT = "39e3f8dd"
-REVIEW_DATE = "4 December 2026"
+COMMIT = "203b7bdf"
+REVIEW_DATE = "7 December 2026"
 INK = "#17243a"
 MUTED = "#53647a"
 BLUE = "#2563a6"
@@ -90,21 +90,21 @@ class Diagram:
 
 def overview():
     """One diagram: each component once, each connection labelled with what it uses."""
-    d = Diagram(1270, "Command'o - Architecture and connections",
+    d = Diagram(1300, "Command'o - Architecture and connections",
                 "Android app components, Firebase and Stripe services, and what each connection uses.")
     d.box(48, 130, 1504, 740, "Android app  (Kotlin, Jetpack Compose, MVVM)", [], "#f3f6fb", "#566985")
     d.box(88, 190, 612, 100, "Composition root", ["CommandoApp (NavHost) + per-account dependencies"], "#e7edf6", "#566985", body=19)
-    d.box(88, 360, 612, 95, "Compose screens", ["Feature screens and shared components"], "#e4f0ff", body=19)
+    d.box(88, 360, 612, 95, "Compose screens", ["Feature screens, shared components, Coil images"], "#e4f0ff", body=19)
     d.box(88, 525, 612, 95, "ViewModels", ["One per feature, read-only StateFlow state"], "#fff4ce", "#ad7c13", body=19)
     d.box(88, 690, 612, 130, "Repositories", ["Interfaces + Firestore and callable adapters", "Fakes replace them in tests"], "#ffead6", "#b9712b", body=19)
     d.box(790, 190, 360, 100, "Stripe PaymentSheet", ["Card / TWINT entry, Android SDK"], "#f1ecfb", "#6a4fb3", body=18)
-    d.box(790, 360, 360, 120, "Android services", ["Connectivity (network hint)", "Location (coarse, one-shot)"], "#edf1f8", "#566985", body=18)
-    d.box(790, 525, 360, 120, "SessionCache", ["Server-confirmed values", "in memory, one account"], "#edf1f8", "#566985", body=18)
-    d.box(790, 690, 360, 130, "Local storage", ["SharedPreferences (presets)", "Firestore offline cache"], "#edf1f8", "#566985", body=18)
-    d.box(48, 960, 320, 125, "Firebase Auth", ["Email/password, Google", "Verified @epfl.ch token"], "#e5f4ed", "#28734f", body=18)
-    d.box(398, 960, 350, 125, "Cloud Firestore", ["Trips, orders, chat, payments", "firestore.rules on each request"], "#e5f4ed", "#28734f", body=18)
-    d.box(778, 960, 350, 125, "Cloud Functions", ["13 functions, europe-west6", "Terms, payments, refunds"], "#e5f4ed", "#28734f", body=18)
-    d.box(1232, 960, 320, 125, "Stripe (sandbox)", ["Connect accounts, CHF", "PaymentIntents, refunds"], "#f1ecfb", "#6a4fb3", body=18)
+    d.box(790, 345, 540, 145, "Android services", ["Connectivity (network hint)", "GPS: coarse fix, repeated while sharing a trip", "Camera + photo picker (profile photo)"], "#edf1f8", "#566985", body=18)
+    d.box(790, 525, 540, 125, "SessionCache", ["Server-confirmed values, one account", "Write gate, cache purge on sign-out"], "#edf1f8", "#566985", body=18)
+    d.box(790, 690, 540, 145, "Local storage", ["SharedPreferences (presets)", "Firestore offline cache", "Bundled campus map (OSM)"], "#edf1f8", "#566985", body=18)
+    d.box(48, 960, 320, 140, "Firebase Auth", ["Email/password, Google", "Verified @epfl.ch token"], "#e5f4ed", "#28734f", body=18)
+    d.box(398, 960, 350, 140, "Cloud Firestore", ["Trips, orders, chat, payments,", "positions, notifications, photos", "firestore.rules on each request"], "#e5f4ed", "#28734f", body=18)
+    d.box(778, 960, 350, 140, "Cloud Functions", ["14 functions, europe-west6", "Terms, delivery progress,", "payments, refunds, payouts"], "#e5f4ed", "#28734f", body=18)
+    d.box(1232, 960, 320, 140, "Stripe (sandbox)", ["Connect accounts, CHF", "PaymentIntents, refunds"], "#f1ecfb", "#6a4fb3", body=18)
     # Inside the app.
     d.arrow([(394, 290), (394, 360)], "routes + injected factories", label_at=(394, 314))
     d.arrow([(230, 455), (230, 525)], "user actions", label_at=(230, 479))
@@ -123,9 +123,9 @@ def overview():
     # Backend.
     d.arrow([(1128, 1000), (1232, 1000)], "API", label_at=(1180, 970))
     d.arrow([(1232, 1050), (1128, 1050)], "webhook", label_at=(1180, 1058))
-    d.arrow([(953, 1085), (953, 1135), (573, 1135), (573, 1085)], "Admin SDK: trusted writes (payments, refunds, terms)", label_at=(763, 1124))
-    d.text(48, 1190, "Grey arrows: calls and data. Blue: observed state and cache exchange. Each component appears once; the table below lists what each connection carries.", 18, color=MUTED)
-    d.text(48, 1218, "Firestore rules and the callables both check the caller's Firebase ID token (verified @epfl.ch account).", 18, color=MUTED)
+    d.arrow([(953, 1100), (953, 1150), (573, 1150), (573, 1100)], "Admin SDK: trusted writes (terms, delivery, payments, refunds)", label_at=(763, 1139))
+    d.text(48, 1215, "Grey arrows: calls and data. Blue: observed state and cache exchange. Each component appears once; the table below lists what each connection carries.", 18, color=MUTED)
+    d.text(48, 1243, "Firestore rules and the callables both check the caller's Firebase ID token (verified @epfl.ch account).", 18, color=MUTED)
     d.save("commando-architecture-overview")
 
 

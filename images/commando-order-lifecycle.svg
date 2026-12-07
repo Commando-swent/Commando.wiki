@@ -2,7 +2,7 @@
 <title>Command&#x27;o - Order status lifecycle</title><desc>Authorized order transitions, including trip-owner cancellation of accepted orders.</desc>
 <rect width="1600" height="850" fill="#f7f9fc"/>
 <text x="48.0" y="64.2" font-family="Arial,DejaVu Sans,sans-serif" font-size="36" font-weight="700" fill="#17243a">Command&#x27;o - Order status lifecycle</text>
-<text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main 39e3f8dd  |  Reviewed 4 December 2026</text>
+<text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main 203b7bdf  |  Reviewed 7 December 2026</text>
 <rect x="48" y="180" width="280" height="110" rx="16" fill="#ffead6" stroke="#b9712b" stroke-width="2"/>
 <text x="72.0" y="220.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">PENDING</text>
 <text x="72.0" y="253.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Persisted order state</text>
