@@ -9,8 +9,8 @@ import math
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMIT = "203b7bdf"
-REVIEW_DATE = "7 December 2026"
+COMMIT = "c0b21731"
+REVIEW_DATE = "10 December 2026"
 INK = "#17243a"
 MUTED = "#53647a"
 BLUE = "#2563a6"
@@ -98,13 +98,13 @@ def overview():
     d.box(88, 525, 612, 95, "ViewModels", ["One per feature, read-only StateFlow state"], "#fff4ce", "#ad7c13", body=19)
     d.box(88, 690, 612, 130, "Repositories", ["Interfaces + Firestore and callable adapters", "Fakes replace them in tests"], "#ffead6", "#b9712b", body=19)
     d.box(790, 190, 360, 100, "Stripe PaymentSheet", ["Card / TWINT entry, Android SDK"], "#f1ecfb", "#6a4fb3", body=18)
-    d.box(790, 345, 540, 145, "Android services", ["Connectivity (network hint)", "GPS: coarse fix, repeated while sharing a trip", "Camera + photo picker (profile photo)"], "#edf1f8", "#566985", body=18)
+    d.box(790, 345, 540, 145, "Android services", ["Connectivity (network hint)", "GPS: coarse fix, repeated while sharing a trip", "Camera + picker (profile, reference, receipts)"], "#edf1f8", "#566985", body=18)
     d.box(790, 525, 540, 125, "SessionCache", ["Server-confirmed values, one account", "Write gate, cache purge on sign-out"], "#edf1f8", "#566985", body=18)
-    d.box(790, 690, 540, 145, "Local storage", ["SharedPreferences (presets)", "Firestore offline cache", "Bundled campus map (OSM)"], "#edf1f8", "#566985", body=18)
+    d.box(790, 690, 540, 145, "Local storage", ["SharedPreferences (presets, usual spot)", "Firestore offline cache", "Bundled campus map (OSM)"], "#edf1f8", "#566985", body=18)
     d.box(48, 960, 320, 140, "Firebase Auth", ["Email/password, Google", "Verified @epfl.ch token"], "#e5f4ed", "#28734f", body=18)
-    d.box(398, 960, 350, 140, "Cloud Firestore", ["Trips, orders, chat, payments,", "positions, notifications, photos", "firestore.rules on each request"], "#e5f4ed", "#28734f", body=18)
-    d.box(778, 960, 350, 140, "Cloud Functions", ["14 functions, europe-west6", "Terms, delivery progress,", "payments, refunds, payouts"], "#e5f4ed", "#28734f", body=18)
-    d.box(1232, 960, 320, 140, "Stripe (sandbox)", ["Connect accounts, CHF", "PaymentIntents, refunds"], "#f1ecfb", "#6a4fb3", body=18)
+    d.box(398, 960, 350, 140, "Cloud Firestore", ["Orders, trips, chat, payments,", "receipts, problems, positions", "firestore.rules on each request"], "#e5f4ed", "#28734f", body=18)
+    d.box(778, 960, 350, 140, "Cloud Functions", ["20 functions, europe-west6", "Terms, checklist, problems,", "payments, refunds, payouts"], "#e5f4ed", "#28734f", body=18)
+    d.box(1232, 960, 320, 140, "Stripe (sandbox)", ["Connect accounts, CHF", "Payments, refunds, transfers"], "#f1ecfb", "#6a4fb3", body=18)
     # Inside the app.
     d.arrow([(394, 290), (394, 360)], "routes + injected factories", label_at=(394, 314))
     d.arrow([(230, 455), (230, 525)], "user actions", label_at=(230, 479))
@@ -123,14 +123,14 @@ def overview():
     # Backend.
     d.arrow([(1128, 1000), (1232, 1000)], "API", label_at=(1180, 970))
     d.arrow([(1232, 1050), (1128, 1050)], "webhook", label_at=(1180, 1058))
-    d.arrow([(953, 1100), (953, 1150), (573, 1150), (573, 1100)], "Admin SDK: trusted writes (terms, delivery, payments, refunds)", label_at=(763, 1139))
+    d.arrow([(953, 1100), (953, 1150), (573, 1150), (573, 1100)], "Admin SDK: trusted writes (terms, checklist, problems, payments, payouts)", label_at=(763, 1139))
     d.text(48, 1215, "Grey arrows: calls and data. Blue: observed state and cache exchange. Each component appears once; the table below lists what each connection carries.", 18, color=MUTED)
     d.text(48, 1243, "Firestore rules and the callables both check the caller's Firebase ID token (verified @epfl.ch account).", 18, color=MUTED)
     d.save("commando-architecture-overview")
 
 
 def lifecycle():
-    d = Diagram(850, "Command'o - Order status lifecycle", "Authorized order transitions, including trip-owner cancellation of accepted orders.")
+    d = Diagram(850, "Command'o - Order status lifecycle", "Authorized order transitions, including trip-owner cancellation and unpaid expiry of accepted orders.")
     states = [(48,180,280,"PENDING",False),(470,180,280,"ACCEPTED",False),(890,180,280,"READY_FOR_HANDOFF",False),(1310,180,242,"DELIVERED",True),(48,475,280,"REJECTED",True),(470,475,280,"CANCELLED",True)]
     for x,y,w,name,final in states:
         d.box(x,y,w,110,name,["Final state" if final else "Persisted order state"],"#e5f4ed" if final else "#ffead6", "#28734f" if final else "#b9712b", body=19)
@@ -139,7 +139,7 @@ def lifecycle():
     d.arrow([(1170,215),(1310,215)],"requester confirms",label_at=(1240,154))
     d.arrow([(188,290),(188,475)],"owner rejects",label_at=(188,365))
     d.arrow([(328,260),(396,260),(396,525),(470,525)],"requester cancels",label_at=(388,421))
-    d.arrow([(610,290),(610,475)],"owner cancels",label_at=(610,365))
+    d.arrow([(610,290),(610,475)],"owner cancels or payment overdue",label_at=(610,365))
     d.box(48,650,1504,140,"Transitions remain subject to persisted authorization and eligibility",["Trip state, participant identity and payment/refund rules are checked independently of this simplified graph.","Cancelling a paid accepted order requires a confirmed refund. Final orders retain their readable history.","Payment and refund statuses are separate: Stripe confirms them through the trusted Cloud Functions."],"#edf1f8","#566985",body=20)
     d.text(48,813,"Source: OrderStatus, OrderRepository, OrderDetailsViewModel and firestore.rules on the revision above.",18,color=MUTED)
     d.save("commando-order-lifecycle")

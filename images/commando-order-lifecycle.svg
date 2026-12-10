@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="850" viewBox="0 0 1600 850" role="img">
-<title>Command&#x27;o - Order status lifecycle</title><desc>Authorized order transitions, including trip-owner cancellation of accepted orders.</desc>
+<title>Command&#x27;o - Order status lifecycle</title><desc>Authorized order transitions, including trip-owner cancellation and unpaid expiry of accepted orders.</desc>
 <rect width="1600" height="850" fill="#f7f9fc"/>
 <text x="48.0" y="64.2" font-family="Arial,DejaVu Sans,sans-serif" font-size="36" font-weight="700" fill="#17243a">Command&#x27;o - Order status lifecycle</text>
-<text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main 203b7bdf  |  Reviewed 7 December 2026</text>
+<text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main c0b21731  |  Reviewed 10 December 2026</text>
 <rect x="48" y="180" width="280" height="110" rx="16" fill="#ffead6" stroke="#b9712b" stroke-width="2"/>
 <text x="72.0" y="220.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">PENDING</text>
 <text x="72.0" y="253.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#17243a">Persisted order state</text>
@@ -43,8 +43,8 @@
 <text x="317.0" y="436.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">requester cancels</text>
 <polyline points="610,290 610,475" fill="none" stroke="#53647a" stroke-width="3"/>
 <polygon points="610.0,475.0 603.9,462.4 616.1,462.4" fill="#53647a"/>
-<rect x="545.5" y="362" width="129.0" height="25" fill="#f7f9fc"/>
-<text x="552.5" y="380.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">owner cancels</text>
+<rect x="463.0" y="362" width="294.0" height="25" fill="#f7f9fc"/>
+<text x="470.0" y="380.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">owner cancels or payment overdue</text>
 <rect x="48" y="650" width="1504" height="140" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
 <text x="72.0" y="690.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Transitions remain subject to persisted authorization and eligibility</text>
 <text x="72.0" y="723.8" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#17243a">Trip state, participant identity and payment/refund rules are checked independently of this simplified graph.</text>
