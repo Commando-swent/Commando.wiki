@@ -12,7 +12,7 @@ The application is developed using Kotlin, Jetpack Compose and Firebase.
 
 M1 Figma: [Figma](https://www.figma.com/design/WPmz3r0efh7jF2BQmUTfRt/M1?node-id=0-1&p=f&t=elSITRjIE2IebziF-0).
 M2 Figma: [Figma](https://www.figma.com/design/WPmz3r0efh7jF2BQmUTfRt/M2?node-id=0-1&p=f&t=H1QtgEg6A4jpjSmL-0).
-M3 Figma: [Figma](https://www.figma.com/design/WPmz3r0efh7jF2BQmUTfRt/M3?node-id=0-1&t=rxmwjW49Di0WwB6B-1).
+M3 Figma: [Figma](https://www.figma.com/design/WPmz3r0efh7jF2BQmUTfRt/M3?node-id=0-1&p=f&t=DogNfjxkU8MkfbcH-0).
 This wiki documents our:
 
 - development workflow
