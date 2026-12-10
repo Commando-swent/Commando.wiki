@@ -1,43 +1,38 @@
 # Architecture Diagram
 
-Reviewed **10 December 2026** against [`main` at `c0b21731`](https://github.com/Commando-swent/Commando/tree/c0b21731). Each component appears once; each arrow says what the connection uses.
+Reviewed **10 December 2026** against [`main` at `931a4872`](https://github.com/Commando-swent/Commando/tree/931a4872). The diagram shows the app's MVVM layers, the services they use, and what each connection carries.
 
-[![Command'o architecture and connections](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-overview.png)](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-overview.svg)
+[![Command'o MVVM architecture and connections](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-overview.png)](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-overview.svg)
 
 [Open the vector diagram](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-overview.svg)
 
-## What each connection uses
+## Layers
 
-| From | To | What is used |
-| --- | --- | --- |
-| Composition root | Screens and ViewModels | Navigation routes (`CommandoScreens`) and factories created per signed-in account |
-| Screens | ViewModels | Named action callbacks (no navigation controller or repository in a screen) |
-| ViewModels | Screens | Read-only `StateFlow<UiState>` collected with the lifecycle |
-| ViewModels | Repositories | Suspend functions for actions, `Flow` for live data |
-| ViewModels | SessionCache | Last server-confirmed values, kept in memory for the current account only; a write gate that admits writes only for the current session, so the Firestore cache can be purged safely on sign-out |
-| Android services | ViewModels | Connectivity as a network hint; a coarse location fix, repeated while the Commando shares a trip; the camera or photo picker for the profile photo, the order's reference photo and receipts |
-| Screens | Product images | Coil loads catalogue photos over HTTPS |
-| Repositories | Local storage | `SharedPreferences` for search presets and the usual delivery location; the Firebase SDK's own offline cache; the bundled OpenStreetMap campus image |
-| Repositories | Firebase Auth | Firebase Auth SDK: sign-in, sign-out, ID token |
-| Repositories | Cloud Firestore | Firestore SDK: transactions, snapshot listeners and server reads (trips, orders, chat, positions, notifications, ratings, receipts, problem reports, handoff details, checklist progress, photos as blobs) |
-| Repositories | Cloud Functions | HTTPS callables carrying the caller's ID token (order terms, delivery progress, shopping checklist, problem reports, unpaid order expiry, payments, refunds, payouts) |
-| Screens | Stripe PaymentSheet | The client secret returned by `startStripePayment` |
-| Stripe PaymentSheet | Stripe | Stripe Android SDK: the requester confirms the card or TWINT payment |
-| Cloud Functions | Stripe | Stripe API with the secret key held as a Functions secret: payments, refunds and transfers that pay out Commandos |
-| Stripe | Cloud Functions | Signed webhook events (`stripePaymentWebhook`) |
-| Cloud Functions | Cloud Firestore | Admin SDK: only trusted code writes agreed terms, delivery progress, checklist progress, problem reports, expired orders, confirmed payments, refunds and payouts |
-| Cloud Firestore | Cloud Functions | Document triggers on orders, refunds and settlements resolve an open problem report |
+- **View** (`ui/…` screens, `ui/navigation`, `ui/components`, `ui/theme`): Compose screens render state and report user actions. `CommandoApp` owns navigation and creates ViewModels with the signed-in account's repositories.
+- **ViewModel** (`ui/…/*ViewModel.kt`): one per screen flow. Each validates input, calls repositories and exposes a read-only `StateFlow<UiState>`. Session state and the order carts are shared by several screens, so they live in session-scoped ViewModels.
+- **Model** (`data/`, `model/`): a repository interface per feature, its Firestore or Cloud Functions implementation, and a fake for tests; local sources (session cache, `SharedPreferences`, device location, connectivity); and plain Kotlin data classes. There is no separate domain layer.
 
-`firestore.rules` and the callables both check the Firebase ID token, so only verified `@epfl.ch` accounts can write.
+The feature boxes cover every feature on `main`: account and profile (sign-in, email verification, public name, photo, usual delivery spot, ratings), trips (single and multi-store publishing, discovery, saved searches, earnings), catalogue (search, categories, favourites, carts), orders (checkout, negotiation, replacements, cancellation, history), shopping (checklist, item outcomes, receipts, problem reports), handoff (arrival, delivery progress, closing), chat and in-app notifications, maps (campus map, position sharing, tracking) and payments (Stripe checkout, refunds, payouts).
 
-## Where the rest is documented
+## What the connections add
 
-- Order, trip, cancellation and refund rules, with the order status diagram: [Orders & User Interactions](Orders-and-User-Interactions).
-- Sign-in, sessions, caches, offline behaviour and sign-out: [Authentication & Offline Architecture](Authentication-and-Offline-Architecture).
-- Firestore schemas and contracts: [`ORDERS_FIRESTORE.md`](https://github.com/Commando-swent/Commando/blob/main/ORDERS_FIRESTORE.md) and [`PAYMENTS_FIRESTORE.md`](https://github.com/Commando-swent/Commando/blob/main/PAYMENTS_FIRESTORE.md).
-- Stripe callables and webhook: [`functions/README.md`](https://github.com/Commando-swent/Commando/blob/main/functions/README.md).
+| Connection | What it carries |
+| --- | --- |
+| View ↔ ViewModel | Screens receive state and named callbacks only; they hold no repository or navigation controller. |
+| ViewModel ↔ Model | Suspend functions return a result type for one-off actions; `Flow` delivers live data from Firestore snapshot listeners, the session cache, location and connectivity. |
+| Model → Firestore or Cloud Functions | The Firestore SDK reads and writes what the security rules let a participant change. Steps that need [trusted code](Orders-and-User-Interactions#trusted-server-steps) go through HTTPS callables. |
+| View → Stripe PaymentSheet → Stripe | A callable returns the client secret; the PaymentSheet confirms the card or TWINT payment with Stripe directly. |
+| Cloud Functions ↔ Stripe and Firestore | Only Cloud Functions hold the Stripe key. Stripe confirms through a signed webhook, and Cloud Functions write the result with the Admin SDK. |
 
-## Updating the diagrams
+## More detail
+
+- Trip and order lifecycles, the order status diagram, cancellation, refunds and trusted server steps: [Orders & User Interactions](Orders-and-User-Interactions).
+- Sign-in, session cache, offline writes, sign-out and security rules: [Authentication & Offline Architecture](Authentication-and-Offline-Architecture).
+- Firestore data contracts: [`ORDERS_FIRESTORE.md`](https://github.com/Commando-swent/Commando/blob/main/ORDERS_FIRESTORE.md), [`PAYMENTS_FIRESTORE.md`](https://github.com/Commando-swent/Commando/blob/main/PAYMENTS_FIRESTORE.md), [`NOTIFICATIONS.md`](https://github.com/Commando-swent/Commando/blob/main/NOTIFICATIONS.md), [`LIVE_POSITIONS.md`](https://github.com/Commando-swent/Commando/blob/main/LIVE_POSITIONS.md).
+- Callables, the webhook and their tests: [`functions/README.md`](https://github.com/Commando-swent/Commando/blob/main/functions/README.md).
+- Location and the campus map: [`DEVICE_LOCATION.md`](https://github.com/Commando-swent/Commando/blob/main/DEVICE_LOCATION.md), [`CAMPUS_MAP.md`](https://github.com/Commando-swent/Commando/blob/main/CAMPUS_MAP.md).
+
+## Updating the diagram
 
 The [generator](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/diagrams/render_architecture.py) draws this diagram and the order status diagram, as PNG and SVG:
 
@@ -46,6 +41,6 @@ python3 -m pip install Pillow
 python3 diagrams/render_architecture.py
 ```
 
-Update the revision and date in the generator, regenerate, and check the images before pushing.
+Update the revision and date in the generator, regenerate, and check the images before pushing. Add a feature to an existing box rather than adding a box per feature.
 
-Diagrams and text written with Claude Code and checked against the revision above. Tracked in [#527](https://github.com/Commando-swent/Commando/issues/527), [#608](https://github.com/Commando-swent/Commando/issues/608) and [#662](https://github.com/Commando-swent/Commando/issues/662).
+Diagram and text written with Claude Code and checked against the revision above. Tracked in [#527](https://github.com/Commando-swent/Commando/issues/527), [#608](https://github.com/Commando-swent/Commando/issues/608) and [#662](https://github.com/Commando-swent/Commando/issues/662).

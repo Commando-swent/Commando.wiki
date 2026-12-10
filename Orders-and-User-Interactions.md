@@ -119,6 +119,17 @@ Reliability is separate from customer stars. It tracks completed orders and late
 
 Sources: [Rating and reliability models](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/app/src/main/java/com/commando/app/model/Rating.kt), [Rating repository](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/app/src/main/java/com/commando/app/data/repository/RatingRepositoryFirestore.kt) and [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/ORDERS_FIRESTORE.md).
 
+## Trusted server steps
+
+Some steps must not depend on what a phone writes, so the app calls a Cloud Function (HTTPS callable, with the caller's Firebase ID token) and the function writes the result with the Admin SDK:
+
+- agreed order terms (fee and handoff negotiation), delivery progress, checklist purchases, problem reports and the expiry of unpaid accepted orders;
+- Stripe payments, refunds, payout onboarding and payouts. Only the functions hold the Stripe secret key; Stripe confirms payments and refunds through a signed webhook (`stripePaymentWebhook`).
+
+Firestore document triggers on orders, refunds and settlements resolve an open problem report once a receipt, refund or settlement is confirmed.
+
+Sources: [`functions/src/index.js`](https://github.com/Commando-swent/Commando/blob/931a4872/functions/src/index.js), [`functions/README.md`](https://github.com/Commando-swent/Commando/blob/931a4872/functions/README.md) and [`docs/ORDER_PROBLEMS.md`](https://github.com/Commando-swent/Commando/blob/931a4872/docs/ORDER_PROBLEMS.md).
+
 ## Maintenance
 
 When a relevant feature merges, verify its actor permissions, lifecycle guards, state ownership, failure/retry behavior and deployment limits against the source. Update this page's audited revision and the detailed contracts it links to. Keep future contracts visibly separate from the default runtime, and link changes to the corresponding tracked task.

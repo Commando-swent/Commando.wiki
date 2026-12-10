@@ -9,7 +9,7 @@ import math
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMIT = "c0b21731"
+COMMIT = "931a4872"
 REVIEW_DATE = "10 December 2026"
 INK = "#17243a"
 MUTED = "#53647a"
@@ -17,9 +17,9 @@ BLUE = "#2563a6"
 
 
 def font(size, bold=False):
-    names = (["/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+    names = (["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "C:/Windows/Fonts/arialbd.ttf",
               "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"] if bold else
-             ["/System/Library/Fonts/Supplemental/Arial.ttf",
+             ["/System/Library/Fonts/Supplemental/Arial.ttf", "C:/Windows/Fonts/arial.ttf",
               "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"])
     for name in names:
         if Path(name).exists():
@@ -89,48 +89,57 @@ class Diagram:
 
 
 def overview():
-    """One diagram: each component once, each connection labelled with what it uses."""
-    d = Diagram(1300, "Command'o - Architecture and connections",
-                "Android app components, Firebase and Stripe services, and what each connection uses.")
-    d.box(48, 130, 1504, 740, "Android app  (Kotlin, Jetpack Compose, MVVM)", [], "#f3f6fb", "#566985")
-    d.box(88, 190, 612, 100, "Composition root", ["CommandoApp (NavHost) + per-account dependencies"], "#e7edf6", "#566985", body=19)
-    d.box(88, 360, 612, 95, "Compose screens", ["Feature screens, shared components, Coil images"], "#e4f0ff", body=19)
-    d.box(88, 525, 612, 95, "ViewModels", ["One per feature, read-only StateFlow state"], "#fff4ce", "#ad7c13", body=19)
-    d.box(88, 690, 612, 130, "Repositories", ["Interfaces + Firestore and callable adapters", "Fakes replace them in tests"], "#ffead6", "#b9712b", body=19)
-    d.box(790, 190, 360, 100, "Stripe PaymentSheet", ["Card / TWINT entry, Android SDK"], "#f1ecfb", "#6a4fb3", body=18)
-    d.box(790, 345, 540, 145, "Android services", ["Connectivity (network hint)", "GPS: coarse fix, repeated while sharing a trip", "Camera + picker (profile, reference, receipts)"], "#edf1f8", "#566985", body=18)
-    d.box(790, 525, 540, 125, "SessionCache", ["Server-confirmed values, one account", "Write gate, cache purge on sign-out"], "#edf1f8", "#566985", body=18)
-    d.box(790, 690, 540, 145, "Local storage", ["SharedPreferences (presets, usual spot)", "Firestore offline cache", "Bundled campus map (OSM)"], "#edf1f8", "#566985", body=18)
-    d.box(48, 960, 320, 140, "Firebase Auth", ["Email/password, Google", "Verified @epfl.ch token"], "#e5f4ed", "#28734f", body=18)
-    d.box(398, 960, 350, 140, "Cloud Firestore", ["Orders, trips, chat, payments,", "receipts, problems, positions", "firestore.rules on each request"], "#e5f4ed", "#28734f", body=18)
-    d.box(778, 960, 350, 140, "Cloud Functions", ["20 functions, europe-west6", "Terms, checklist, problems,", "payments, refunds, payouts"], "#e5f4ed", "#28734f", body=18)
-    d.box(1232, 960, 320, 140, "Stripe (sandbox)", ["Connect accounts, CHF", "Payments, refunds, transfers"], "#f1ecfb", "#6a4fb3", body=18)
-    # Inside the app.
-    d.arrow([(394, 290), (394, 360)], "routes + injected factories", label_at=(394, 314))
-    d.arrow([(230, 455), (230, 525)], "user actions", label_at=(230, 479))
-    d.arrow([(560, 525), (560, 455)], "StateFlow<UiState>", color=BLUE, label_at=(560, 479))
-    d.arrow([(394, 620), (394, 690)], "suspend calls, Flow", label_at=(394, 644))
-    d.arrow([(790, 420), (745, 420), (745, 560), (700, 560)])
-    d.arrow([(700, 590), (790, 590)], color=BLUE)
-    d.arrow([(790, 610), (700, 610)], color=BLUE)
-    d.arrow([(700, 755), (790, 755)])
-    d.arrow([(650, 360), (650, 325), (970, 325), (970, 290)], "client secret", label_at=(810, 314))
-    # App to cloud.
-    d.arrow([(208, 820), (208, 960)], "Auth SDK", label_at=(208, 900))
-    d.arrow([(560, 820), (560, 960)], "Firestore SDK", label_at=(560, 900))
-    d.arrow([(680, 820), (680, 860), (953, 860), (953, 960)], "HTTPS callable + ID token", label_at=(953, 900))
-    d.arrow([(1150, 240), (1392, 240), (1392, 960)], "confirm with Stripe SDK", label_at=(1392, 600))
-    # Backend.
-    d.arrow([(1128, 1000), (1232, 1000)], "API", label_at=(1180, 970))
-    d.arrow([(1232, 1050), (1128, 1050)], "webhook", label_at=(1180, 1058))
-    d.arrow([(953, 1100), (953, 1150), (573, 1150), (573, 1100)], "Admin SDK: trusted writes (terms, checklist, problems, payments, payouts)", label_at=(763, 1139))
-    d.text(48, 1215, "Grey arrows: calls and data. Blue: observed state and cache exchange. Each component appears once; the table below lists what each connection carries.", 18, color=MUTED)
-    d.text(48, 1243, "Firestore rules and the callables both check the caller's Firebase ID token (verified @epfl.ch account).", 18, color=MUTED)
+    """One MVVM diagram: each layer and service once, each connection labelled with what it uses."""
+    d = Diagram(1250, "Command'o - MVVM architecture and connections",
+                "View, ViewModel and Model layers of the Android app, the Android and Stripe SDKs, and the Firebase and Stripe services.")
+    view, vm, model = ("#e4f0ff", BLUE), ("#fff4ce", "#ad7c13"), ("#ffead6", "#b9712b")
+    green, purple, grey = ("#e5f4ed", "#28734f"), ("#f1ecfb", "#6a4fb3"), ("#edf1f8", "#566985")
+    d.box(48, 125, 1036, 790, "Android app", [], "#f3f6fb", "#566985")
+    # One band per MVVM layer; the sub-boxes group features, not classes.
+    d.box(72, 180, 988, 190, "VIEW  -  Jetpack Compose", [], *view)
+    d.box(96, 232, 270, 120, "Navigation", ["CommandoApp NavHost", "per-account wiring"], "#ffffff", BLUE, body=18)
+    d.box(386, 232, 420, 120, "Feature screens", ["Account, profile, trips, catalogue", "orders, shopping, chat, maps"], "#ffffff", BLUE, body=18)
+    d.box(826, 232, 210, 120, "Shared UI", ["Components, theme", "Coil images"], "#ffffff", BLUE, body=18)
+    d.box(72, 440, 988, 190, "VIEWMODEL  -  androidx.lifecycle", [], *vm)
+    d.box(96, 492, 640, 120, "Feature ViewModels", ["One per flow, read-only StateFlow<UiState>", "Validate input, call repositories"], "#ffffff", vm[1], body=18)
+    d.box(756, 492, 280, 120, "Shared session state", ["Signed-in session", "Order carts"], "#ffffff", vm[1], body=18)
+    d.box(72, 700, 988, 190, "MODEL  -  repositories and data", [], *model)
+    d.box(96, 752, 440, 120, "Repositories", ["Interface per feature + implementation", "Fakes replace them in tests"], "#ffffff", model[1], body=18)
+    d.box(556, 752, 220, 120, "Data models", ["Kotlin data classes", "used by all layers"], "#ffffff", model[1], body=18)
+    d.box(796, 752, 240, 120, "Local sources", ["Session cache, prefs", "Location, network"], "#ffffff", model[1], body=18)
+    # Platform SDKs beside the app code.
+    d.box(1200, 200, 352, 120, "Stripe PaymentSheet", ["Card or TWINT entry", "Stripe Android SDK"], *purple, body=18)
+    d.box(1200, 440, 300, 150, "Android services", ["Camera, photo picker", "Location (coarse)", "Connectivity"], *grey, body=18)
+    # Backend services.
+    d.box(48, 1000, 290, 140, "Firebase Auth", ["Email/password, Google", "Verified @epfl.ch"], *green, body=18)
+    d.box(368, 1000, 290, 140, "Cloud Firestore", ["App data, live updates", "Security rules"], *green, body=18)
+    d.box(778, 1000, 320, 140, "Cloud Functions", ["Trusted order steps", "Payments, refunds, payouts"], *green, body=18)
+    d.box(1232, 1000, 320, 140, "Stripe (sandbox)", ["Payments, refunds", "Connect payouts, CHF"], *purple, body=18)
+    # Between layers: grey arrows are calls, blue arrows are data coming back.
+    d.arrow([(231, 370), (231, 440)], "creates via factories", label_at=(231, 393))
+    d.arrow([(480, 370), (480, 440)], "user actions", label_at=(480, 393))
+    d.arrow([(700, 440), (700, 370)], "StateFlow<UiState>", color=BLUE, label_at=(700, 393))
+    d.arrow([(300, 630), (300, 700)], "suspend functions", label_at=(300, 653))
+    d.arrow([(560, 700), (560, 630)], "Flow", color=BLUE, label_at=(560, 653))
+    d.arrow([(1060, 260), (1200, 260)], "client secret", label_at=(1130, 228))
+    d.arrow([(1060, 340), (1290, 340), (1290, 440)], "Activity Result API", label_at=(1290, 382))
+    d.arrow([(1060, 812), (1350, 812), (1350, 590)], "Android APIs", label_at=(1350, 690))
+    # App to backend.
+    d.arrow([(193, 890), (193, 1000)], "Auth SDK", label_at=(193, 955))
+    d.arrow([(430, 890), (430, 1000)], "Firestore SDK", label_at=(430, 955))
+    d.arrow([(510, 890), (510, 945), (938, 945), (938, 1000)], "HTTPS callable + ID token", label_at=(938, 960))
+    d.arrow([(1530, 320), (1530, 1000)], "Stripe SDK", label_at=(1530, 900))
+    d.arrow([(778, 1045), (658, 1045)], "Admin SDK", label_at=(718, 1016))
+    d.arrow([(658, 1100), (778, 1100)], "triggers", color=BLUE, label_at=(718, 1108))
+    d.arrow([(1098, 1045), (1232, 1045)], "Stripe API", label_at=(1165, 1016))
+    d.arrow([(1232, 1100), (1098, 1100)], "webhook", color=BLUE, label_at=(1165, 1108))
+    d.text(48, 1170, "Grey arrows: calls, pointing from the caller to what it depends on. Blue arrows: data sent back asynchronously.", 18, color=MUTED)
+    d.text(48, 1198, "Each layer and service appears once. Flows and rules are documented on the linked wiki pages.", 18, color=MUTED)
     d.save("commando-architecture-overview")
 
 
 def lifecycle():
-    d = Diagram(850, "Command'o - Order status lifecycle", "Authorized order transitions, including trip-owner cancellation and unpaid expiry of accepted orders.")
+    d = Diagram(850, "Command'o - Order status lifecycle", "Authorized order transitions, including trip-owner cancellation and unpaid expiry of accepted orders.", revision="c0b21731")
     states = [(48,180,280,"PENDING",False),(470,180,280,"ACCEPTED",False),(890,180,280,"READY_FOR_HANDOFF",False),(1310,180,242,"DELIVERED",True),(48,475,280,"REJECTED",True),(470,475,280,"CANCELLED",True)]
     for x,y,w,name,final in states:
         d.box(x,y,w,110,name,["Final state" if final else "Persisted order state"],"#e5f4ed" if final else "#ffead6", "#28734f" if final else "#b9712b", body=19)
