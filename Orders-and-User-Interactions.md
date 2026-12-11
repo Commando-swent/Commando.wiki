@@ -147,7 +147,7 @@ A rating and its aggregate count/score total are committed atomically. An unrate
 
 Reliability is separate from customer stars. It tracks completed orders and late Commando cancellations using trusted lifecycle events. A percentage is exposed only after at least five evaluated commitments. It is the completed share of completed-plus-late-cancelled commitments, rounded to the nearest whole percent; retrying an already committed transition does not count it again.
 
-Sources: [Rating and reliability models](https://github.com/Commando-swent/Commando/blob/980880e9/app/src/main/java/com/commando/app/model/Rating.kt), [Rating repository](https://github.com/Commando-swent/Commando/blob/980880e9/app/src/main/java/com/commando/app/data/repository/RatingRepositoryFirestore.kt) and [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/980880e9/ORDERS_FIRESTORE.md).
+Sources: [Rating and reliability models](https://github.com/Commando-swent/Commando/blob/980880e9/app/src/main/java/com/commando/app/model/Rating.kt), [Rating repository](https://github.com/Commando-swent/Commando/blob/980880e9/app/src/main/java/com/commando/app/data/repository/ratings/RatingRepositoryFirestore.kt) and [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/980880e9/ORDERS_FIRESTORE.md).
 
 ## Trusted server steps
 
