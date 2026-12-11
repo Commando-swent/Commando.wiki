@@ -1,6 +1,6 @@
 # Orders & User Interactions
 
-Checked on **3 December 2026** against [`main` at `01063df7`](https://github.com/Commando-swent/Commando/tree/01063df7318292b6727e8f76fdf0a03d3f345d62). This page explains the implemented journeys and business rules. Contracts and open integrations are identified separately; merged code does not establish deployment to the shared Firebase project.
+Checked on **11 December 2026** against the [M3 Android revision](https://github.com/Commando-swent/Commando/tree/980880e9). For the shared backend and Stripe cutover, see [M3 deployment status](#m3-deployment-status).
 
 ## Roles and shared rules
 
@@ -10,7 +10,7 @@ Checked on **3 December 2026** against [`main` at `01063df7`](https://github.com
 - New orders require a PUBLISHED trip with a future departure. Self-orders are forbidden. Stored history remains available according to participant permissions.
 - Status changes use authoritative repository operations and Firestore rules. A stale screen cannot authorize a forbidden transition. Conflicts return the stored outcome rather than overwriting another device's action.
 
-Detailed rules: [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/ORDERS_FIRESTORE.md) and [Firestore rules](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/firestore.rules). Account admission, sign-out and caches are documented in [Authentication & Offline Architecture](Authentication-and-Offline-Architecture).
+Detailed rules: [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/980880e9/ORDERS_FIRESTORE.md) and [Firestore rules](https://github.com/Commando-swent/Commando/blob/980880e9/firestore.rules). Account admission, sign-out and caches are documented in [Authentication & Offline Architecture](Authentication-and-Offline-Architecture).
 
 ## Trip lifecycle
 
@@ -26,7 +26,7 @@ Closing removes a trip from discovery and stops new orders. Cancellation is avai
 
 The persisted `openOrderCount` is maintained atomically with order creation and settlement. Cancel and Complete require zero, including when another device places an order between a preliminary read and the final transaction. Legacy trips need the counter migration described in the detailed contract. A trip cancellation does not implicitly cancel or refund every order: settle eligible orders separately, then use the existing trip operation.
 
-Sources: [Trip lifecycle policy](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/app/src/main/java/com/commando/app/model/TripLifecycle.kt) and [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/ORDERS_FIRESTORE.md).
+Sources: [Trip lifecycle policy](https://github.com/Commando-swent/Commando/blob/980880e9/app/src/main/java/com/commando/app/model/TripLifecycle.kt) and [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/980880e9/ORDERS_FIRESTORE.md).
 
 ## Order lifecycle and handoff
 
@@ -39,17 +39,18 @@ A requester chooses a published trip, builds the order, reviews its products and
 | PENDING | Cancel | Requester | CANCELLED |
 | ACCEPTED | Mark ready | Trip owner | READY_FOR_HANDOFF |
 | ACCEPTED | Cancel accepted order | Trip owner | CANCELLED |
+| ACCEPTED | Close a definitively unpaid order after its deadline | Trip owner | CANCELLED (expired unpaid) |
 | READY_FOR_HANDOFF | Confirm receipt | Requester | DELIVERED |
 
 [![Order status lifecycle](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-order-lifecycle.png)](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-order-lifecycle.svg)
 
-These are the only status edges. REJECTED, CANCELLED and DELIVERED are final. The requester cannot use pending-order cancellation after acceptance, and a ready order cannot be cancelled through the accepted-order path. Actor checks also apply to repeated operations and conflict reads.
+REJECTED, CANCELLED and DELIVERED are final. The requester cannot use pending-order cancellation after acceptance, and a ready order cannot be cancelled through the accepted-order path. Actor checks also apply to repeated operations and conflict reads.
 
 An authorized repeated action whose target is already stored returns the confirmed result without publishing another event or changing counters again. A competing transition is reported with the persisted order. Ready-for-handoff is distinct from delivery: only the requester confirms receipt.
 
-When a payment exists, readiness requires a confirmed payment matching the order. Legacy orders without a payment remain supported; mandatory payment for every handoff is tracked by [#420](https://github.com/Commando-swent/Commando/issues/420).
+For negotiated Stripe orders, marking an order ready requires a confirmed payment and a confirmed final settlement. Legacy orders follow the compatibility rules in the payment contract.
 
-Sources: [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/ORDERS_FIRESTORE.md) and [Firestore rules](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/firestore.rules).
+Sources: [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/980880e9/ORDERS_FIRESTORE.md) and [Firestore rules](https://github.com/Commando-swent/Commando/blob/980880e9/firestore.rules).
 
 ## Cancellation, refunds and reliability
 
@@ -60,13 +61,15 @@ Sources: [Order persistence and lifecycle contract](https://github.com/Commando-
 - The Commando's accepted-order cancellation is penalty-free only **strictly before 10 minutes** after acceptance. At exactly 10 minutes it is late. Both timestamps come from committed server events.
 - After Firestore exhausts its own transaction retries, an ambiguous cancellation write can be recovered with an actor-authorized **read-only transaction**. Persisted cancellation returns success; a competing transition returns its stored outcome; an unchanged order preserves the original failure. Recovery does not replay the write or duplicate events, penalties or counters.
 
-**Current provider boundary:** the default Android payment binding at this revision remains `PaymentRepositoryFirestore`; refund commands from this flow stay disabled until trusted integration is configured. The Stripe payment foundation has merged, but its presence does not prove a deployed payment/refund journey. Trusted Stripe refunds are in [#553](https://github.com/Commando-swent/Commando/pull/553); Android integration is in [#555](https://github.com/Commando-swent/Commando/pull/555). Those open changes and a real sandbox refund must not be described as released functionality.
+The M3 Android build uses `StripeCheckoutPaymentRepository`. Checkout starts a payment for the frozen agreed total and presents the available card or TWINT methods. A verified Stripe success webhook confirms payment. Refresh reconciles an interrupted attempt against the original reservation. The backend also reconciles refunds before cancellation can complete. If a partial refund was already confirmed at handoff, cancellation can refund only the remaining captured amount.
 
-Sources: [Cancellation grace policy](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/app/src/main/java/com/commando/app/model/OrderCancellation.kt), [Payment and refund contract](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/PAYMENTS_FIRESTORE.md), [Application payment wiring](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/app/src/main/java/com/commando/app/MainActivity.kt) and [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/ORDERS_FIRESTORE.md).
+See the [checkout and refund contract](https://github.com/Commando-swent/Commando/blob/980880e9/PAYMENTS_FIRESTORE.md#negotiated-stripe-checkout-and-handoff-486) and [M3 deployment status](#m3-deployment-status).
+
+Sources: [Cancellation grace policy](https://github.com/Commando-swent/Commando/blob/980880e9/app/src/main/java/com/commando/app/model/OrderCancellation.kt), [Payment and refund contract](https://github.com/Commando-swent/Commando/blob/980880e9/PAYMENTS_FIRESTORE.md), [Application payment wiring](https://github.com/Commando-swent/Commando/blob/980880e9/app/src/main/java/com/commando/app/MainActivity.kt) and [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/980880e9/ORDERS_FIRESTORE.md).
 
 ## Fee and handoff negotiation
 
-**Contract and opt-in integration; authoritative production persistence remains a dependency.** Main contains the shared models, offer UI, ViewModel/recovery work and an optional integration seam. The default application does not supply that negotiation integration. [#487](https://github.com/Commando-swent/Commando/issues/487) owns the persistence/security implementation; the following rules describe the agreed repository contract, rather than claiming an active server-enforced production flow.
+M3 persists offers and responses through Cloud Functions. Both participants can read the current offer. The server validates the actor and revision and commits acceptance with the order, the frozen terms and its decision event.
 
 - Revision zero is the requester's original offer. Subsequent counteroffers increment the revision and alternate the next participant. The owner may directly accept the original offer.
 - Only participants can respond to an OPEN offer while the order is PENDING and the trip is PUBLISHED. Blank identities and malformed original offers grant no actions.
@@ -74,7 +77,31 @@ Sources: [Cancellation grace policy](https://github.com/Commando-swent/Commando/
 - Acceptance must atomically freeze the terms and persist the accepted order, including its commission. Checkout uses that confirmed order as its sole price source; it does not substitute a local draft fee.
 - Revision checks reject stale responses. An operation ID binds actor, revision and exact payload. Recovery reloads confirmed state and reuses that same ID/payload; another account cannot restore the pending operation.
 
-Sources: [Negotiation repository contract](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/app/src/main/java/com/commando/app/data/repository/OrderNegotiationRepository.kt) and [Opt-in negotiation integration](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/app/src/main/java/com/commando/app/ui/orders/OrderNegotiationIntegration.kt).
+Sources: [Offer and acceptance contract](https://github.com/Commando-swent/Commando/blob/980880e9/ORDERS_FIRESTORE.md#versioned-negotiation-and-frozen-terms-550-c1) and [Android integration](https://github.com/Commando-swent/Commando/pull/590).
+
+## Unpaid order expiry
+
+Mutual acceptance starts a **30-minute payment window**, recorded as `paymentDueAt` by the server. Checkout stops offering new payment attempts when the deadline passes. Order Details shows the deadline and prompts for a refresh if payment status needs checking. After the deadline, the Commando can close a definitively unpaid order. An unresolved payment must be reconciled first.
+
+Closing marks the order as expired unpaid, releases trip capacity and sends the requester an in-app notification. It carries no reliability penalty. Historical orders with no stored deadline do not expire through this flow. Enforcing deadlines for all new acceptances depends on enabling the Stripe cutover.
+
+Source: [Payment deadline contract](https://github.com/Commando-swent/Commando/blob/980880e9/ORDERS_FIRESTORE.md#payment-deadline-603).
+
+## Replacements and skipped items
+
+At order review the requester can choose **Skip it** or **Ask me first** for each item and can supply a private reference photo. For an unavailable item, the Commando confirms a skip or, for an **Ask me first** item, sends a replacement online with a photo, name and unit price at or below the original paid unit price.
+
+The requester gets an in-app notification that opens Order Details. They have **five minutes** from the proposal to accept or decline. A pending proposal cannot be ticked as purchased. An accepted replacement appears as its own shopping row. A declined or expired proposal is skipped. Participant-only reads protect the photos and the stored decision.
+
+Sources: [Replacement flow](https://github.com/Commando-swent/Commando/issues/490), [Shopping checklist integration](https://github.com/Commando-swent/Commando/pull/685) and [Replacement notifications](https://github.com/Commando-swent/Commando/blob/980880e9/NOTIFICATIONS.md#replacement-proposals--656).
+
+## Receipts and final settlement
+
+The Commando can attach or replace a receipt photo on the selected order while it is accepted or ready for handoff. Both participants can view it after delivery. The photo shows the complete receipt as uploaded. Crop unrelated purchases before attaching it.
+
+For a paid Stripe order, the backend computes the final amount from the frozen agreement and the shopping outcomes. A pending replacement blocks settlement. Accepted replacements use their agreed prices and skipped items are excluded. If the final amount is below the captured amount, the difference is refunded. Order Details shows settlement status and the final amount once confirmed. The requester gets an inbox event when the amount is frozen and another when a positive difference refund is confirmed.
+
+Sources: [Receipt and settlement contract](https://github.com/Commando-swent/Commando/blob/980880e9/docs/receipts.md) and [Stripe handoff contract](https://github.com/Commando-swent/Commando/blob/980880e9/PAYMENTS_FIRESTORE.md#negotiated-stripe-checkout-and-handoff-486).
 
 ## Chat, delay notices and meetup proposals
 
@@ -86,11 +113,11 @@ Messages have a stable per-order ID and server timestamp. A lost send acknowledg
 
 **Meetup proposals:** the Commando proposes a nonblank location and future time on the same active order/trip conditions. Only the requester can accept or decline a still-pending future proposal. The first response wins and records a server response time; later responses cannot replace it. History remains readable, and accepting a proposal does not rewrite the trip's configured handoff location.
 
-Sources: [Chat and meetup models](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/app/src/main/java/com/commando/app/model/OrderChat.kt), [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/ORDERS_FIRESTORE.md) and [Firestore rules](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/firestore.rules).
+Sources: [Chat and meetup models](https://github.com/Commando-swent/Commando/blob/980880e9/app/src/main/java/com/commando/app/model/OrderChat.kt), [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/980880e9/ORDERS_FIRESTORE.md) and [Firestore rules](https://github.com/Commando-swent/Commando/blob/980880e9/firestore.rules).
 
 ## In-app notifications
 
-Supported events are published atomically with their corresponding order writes:
+Common inbox events are listed below. The event commits with the state change that triggers it.
 
 | Committed event | Recipient | Preference category |
 | --- | --- | --- |
@@ -98,8 +125,11 @@ Supported events are published atomically with their corresponding order writes:
 | ORDER_ACCEPTED / ORDER_REJECTED | Requester | Order decisions |
 | ORDER_READY_FOR_HANDOFF | Requester | Order decisions |
 | ORDER_CANCELLED | Requester and trip owner | Order decisions |
+| ORDER_EXPIRED | Requester | Order decisions |
+| REPLACEMENT_PROPOSED | Requester | Order decisions |
+| ORDER_FINAL_AMOUNT / ORDER_PARTIAL_REFUND | Requester | Order decisions |
 
-Receipt confirmation does not publish an additional supported notification event. Failed, denied or uncommitted transitions publish nothing; refund confirmation alone publishes nothing. Stable event IDs and persisted inbox records prevent duplicate processing.
+Receipt confirmation itself has no separate inbox event. The partial-refund event belongs to final settlement. Stable event IDs and persisted inbox records prevent duplicate processing.
 
 Each account has its own inbox, read state and preferences. Both categories default to enabled. Preferences are evaluated when a new event is first materialized into that inbox: muted entries remain recorded for deduplication, and enabling a category later does not replay them. Existing entries keep their visibility and read state.
 
@@ -107,7 +137,7 @@ Opening a notification navigates to its full Order Details ID while a persistent
 
 This is an **in-app inbox**, without FCM push or background delivery. Rules and the matching APK must be deployed together according to the existing cutover instructions. Merged code and emulator tests alone do not prove shared-backend readiness or compatibility with obsolete APKs.
 
-Source: [Notification publication, preferences and rollout](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/NOTIFICATIONS.md).
+Source: [Notification publication, preferences and rollout](https://github.com/Commando-swent/Commando/blob/980880e9/NOTIFICATIONS.md).
 
 ## Ratings and reliability
 
@@ -117,7 +147,7 @@ A rating and its aggregate count/score total are committed atomically. An unrate
 
 Reliability is separate from customer stars. It tracks completed orders and late Commando cancellations using trusted lifecycle events. A percentage is exposed only after at least five evaluated commitments. It is the completed share of completed-plus-late-cancelled commitments, rounded to the nearest whole percent; retrying an already committed transition does not count it again.
 
-Sources: [Rating and reliability models](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/app/src/main/java/com/commando/app/model/Rating.kt), [Rating repository](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/app/src/main/java/com/commando/app/data/repository/RatingRepositoryFirestore.kt) and [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/01063df7318292b6727e8f76fdf0a03d3f345d62/ORDERS_FIRESTORE.md).
+Sources: [Rating and reliability models](https://github.com/Commando-swent/Commando/blob/980880e9/app/src/main/java/com/commando/app/model/Rating.kt), [Rating repository](https://github.com/Commando-swent/Commando/blob/980880e9/app/src/main/java/com/commando/app/data/repository/RatingRepositoryFirestore.kt) and [Order persistence and lifecycle contract](https://github.com/Commando-swent/Commando/blob/980880e9/ORDERS_FIRESTORE.md).
 
 ## Trusted server steps
 
@@ -128,10 +158,16 @@ Some steps must not depend on what a phone writes, so the app calls a Cloud Func
 
 Firestore document triggers on orders, refunds and settlements resolve an open problem report once a receipt, refund or settlement is confirmed.
 
-Sources: [`functions/src/index.js`](https://github.com/Commando-swent/Commando/blob/931a4872/functions/src/index.js), [`functions/README.md`](https://github.com/Commando-swent/Commando/blob/931a4872/functions/README.md) and [`docs/ORDER_PROBLEMS.md`](https://github.com/Commando-swent/Commando/blob/931a4872/docs/ORDER_PROBLEMS.md).
+Sources: [`functions/src/index.js`](https://github.com/Commando-swent/Commando/blob/980880e9/functions/src/index.js), [`functions/README.md`](https://github.com/Commando-swent/Commando/blob/980880e9/functions/README.md) and [`docs/ORDER_PROBLEMS.md`](https://github.com/Commando-swent/Commando/blob/980880e9/docs/ORDER_PROBLEMS.md).
+
+## M3 deployment status
+
+[Deployment issue #686](https://github.com/Commando-swent/Commando/issues/686) records the **10 December** deployment of Firestore rules and Cloud Functions to the shared Firebase project from [`fbb47ca5`](https://github.com/Commando-swent/Commando/commit/fbb47ca58f1c99b7b511ec17145a2ab0761f5f4b). The deployment kept the existing Stripe configuration and left the mandatory Stripe cutover disabled. Integrated Android and Stripe sandbox validation was tracked separately. The [M3 APK](Releases#m3) uses `980880e9`. Backend compatibility for changes after the deployed revision needs its own verification.
 
 ## Maintenance
 
 When a relevant feature merges, verify its actor permissions, lifecycle guards, state ownership, failure/retry behavior and deployment limits against the source. Update this page's audited revision and the detailed contracts it links to. Keep future contracts visibly separate from the default runtime, and link changes to the corresponding tracked task.
 
 Tracked in [#575](https://github.com/Commando-swent/Commando/issues/575).
+
+AI assistance: OpenAI Codex updated this page against the M3 revision and deployment record.

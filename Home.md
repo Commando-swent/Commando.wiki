@@ -15,7 +15,7 @@ M2 Figma: [Figma](https://www.figma.com/design/WPmz3r0efh7jF2BQmUTfRt/M2?node-id
 M3 Figma: [Figma](https://www.figma.com/design/WPmz3r0efh7jF2BQmUTfRt/M3?node-id=0-1&p=f&t=DogNfjxkU8MkfbcH-0).
 This wiki documents our:
 
-- development workflow
+- [agentic development workflow](Agentic-Development-Workflow)
 - [architecture diagram](Architecture-Diagram)
 - [orders and user interactions](Orders-and-User-Interactions)
 - [authentication and offline architecture](Authentication-and-Offline-Architecture)
@@ -23,15 +23,10 @@ This wiki documents our:
 - communication protocol
 - naming conventions
 - Pull Request conventions
-- releases
+- [releases](Releases)
 - Scrum Master and Product Owner rotations
 
+## M3 APK
 
-
-
-- **Workflow:** CI - Test Runner
-- **Run:** #199 (main)
-- **Artifact:** `commando-apk`
-
-
-The APK is generated automatically by our CI workflow.
+[Download Commando-M3.apk](https://github.com/Commando-swent/Commando/releases/download/m3/Commando-M3.apk) ·
+[CI build from `980880e9`](https://github.com/Commando-swent/Commando/actions/runs/48727422165) · [Release notes](Releases#m3)

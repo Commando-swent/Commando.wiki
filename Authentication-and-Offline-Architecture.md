@@ -77,6 +77,14 @@ Details: [docs/session-cache.md](https://github.com/Commando-swent/Commando/blob
 
 Details: [docs/offline-writes.md](https://github.com/Commando-swent/Commando/blob/main/docs/offline-writes.md), [docs/connectivity.md](https://github.com/Commando-swent/Commando/blob/main/docs/connectivity.md).
 
+### Shopping checklist offline
+
+The checklist shows the current account's last server-confirmed list and its timestamp when offline. A tick made offline or interrupted by a network error stays in the session cache with its operation ID and appears as **Syncing**. Pending ticks survive navigation within the session and are lost at sign-out or process death.
+
+On reconnection, resume or retry, the app reads the server first. It resends the same operation if the relevant row still matches, including its version. A change already confirmed on the server is cleared from the pending list. If the row changed or disappeared, the server's version wins and the user sees that the change was not saved. If the network fails again, the tick stays pending. Checklist writes use a Cloud Function and stay out of the Firestore SDK's offline write queue.
+
+Source: [Checklist reconciliation contract](https://github.com/Commando-swent/Commando/blob/980880e9/docs/offline-writes.md#shopping-checklist-621).
+
 ## Sign-out and the cache purge
 
 Because Firestore's disk cache is shared, sign-out deletes it, but only when that cannot erase a write the server has not received (#464, #542, #549):
@@ -99,7 +107,7 @@ Otherwise the cache and its queued writes stay, and the reason is logged. Detail
 
 - A sign-out triggered outside the app (for example a revoked token) does not purge the cache.
 - An updated install whose history is unknown, or an account that never signs back in, keeps purging disabled on that device.
-- Order creation, checklist, profile photo and position writes can still be queued offline; they are protected by the write gate at sign-out but are not "write once" like chat and trip publication.
+- Profile photo writes and some location stop/cleanup writes can still enter the Firestore SDK queue. Order creation uses a transaction and can be retried with the same intent from the order review screen. Checklist ticks stay in memory until they can be reconciled with the server.
 - `SessionCache` is memory only: offline content does not survive a cold start.
 
 ## Where to look in the code
@@ -112,3 +120,5 @@ Otherwise the cache and its queued writes stay, and the reason is logged. Detail
 | Cache purge | `data/cache/FirestoreCachePurger.kt`, `FirestoreWriteGate.kt`, `CachePurgeViewModel` in `ui/navigation/CommandoApp.kt` |
 | Connectivity | `data/connectivity/ConnectivityMonitor.kt`, `ui/components/ConnectivityBanner.kt` |
 | Rules | `firestore.rules`, `app/src/test/.../emulator/firestore/security/` |
+
+AI assistance for the M3 checklist update: OpenAI Codex.

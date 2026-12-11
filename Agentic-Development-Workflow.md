@@ -9,11 +9,10 @@ Git, PR and contribution mechanics remain in [[Git Conventions]], [[Code review]
 
 ## Status of this workflow
 
-Repository history verifies existing AI disclosures, human PR approval, CI checks, repository/fake
-patterns and security-rule tests. The staged lifecycle, fresh-context agent review, read-only parallel
-investigation and structured handoff below are improvements proposed by this documentation branch.
-They become team practice only after teammate review and merge; this page does not claim they were
-used on earlier changes.
+The team merged the M3 instructions and task checklists on 3 December 2026
+([PR #577](https://github.com/Commando-swent/Commando/pull/577)). Use `AGENTS.md` and the
+linked checklists when starting a change. The evidence below records the parts of this
+workflow exercised in practice.
 
 ## Lifecycle
 
@@ -140,7 +139,7 @@ These are observed engineering problems, not claims that AI caused them.
 | [PR #515 review](https://github.com/Commando-swent/Commando/pull/515#discussion_r4736524556) | New event IDs would be rejected by deployed rules without a coordinated cutover. | Stop for a human-owned deployment plan, mixed-version analysis, smoke test and rollback decision. |
 | [PR #522 localization review](https://github.com/Commando-swent/Commando/pull/522#discussion_r4745274304) | Tests asserted hard-coded English UI text. | Use stable test tags and Android resources; verify both `values/` and `values-fr/` for user-visible text. |
 
-## Validation exercise
+## Planning validation
 
 On 3 December 2026, an independent fresh agent received [issue #490](https://github.com/Commando-swent/Commando/issues/490)
 and the repository documentation, without the drafting context. It made no edits and ran no tests.
@@ -149,30 +148,39 @@ command execution, CI, independent review quality or end-to-end delivery autonom
 
 | Capability | Result | Evidence |
 | --- | --- | --- |
-| Retrieve relevant context | Partially demonstrated | `AGENTS.md` led to orders, notifications, offline chat, CI and the issue. The new Wiki page was not yet published from this branch; the existing architecture diagram had limited feature detail. |
+| Retrieve relevant context | Partially demonstrated | `AGENTS.md` led to orders, notifications, offline chat, CI and the issue. At the time of the exercise, the new wiki page was unpublished and the diagram covered fewer features. |
 | Identify conventions, components and constraints | Demonstrated in planning | It found the Compose/ViewModel/repository boundary, `StateFlow`, account isolation, rules, localization, fake parity, and existing substitution/checklist/chat/notification components. |
 | Produce a focused plan | Demonstrated in planning | It reused existing substitution foundations and excluded receipt, refund, payout and broad order refactors. |
 | Select meaningful tests | Demonstrated in planning | It selected production-rule emulator, ViewModel, Compose, notification/navigation and two-account journey coverage, including stale, expiry and outsider-denial cases. |
 | Recognize human approval points | Demonstrated in planning | It stopped before choosing timeout authority, price application, notification schema, Cloud Functions or deployment. |
 | Produce verification/ownership handoff | Partially demonstrated | It selected the correct command families and coordination owner, but a rules-deployment owner and feature cutover/rollback plan were not provided by the issue. |
 
-The exercise exposed three issue-level decisions that documentation must not invent: timeout/fallback
-authority, how an accepted replacement price affects immutable order data, and the substitution
-notification/decision contract. These remain human inputs before implementation. No agent instruction
-change or application change was justified. Publishing this page resolves the self-link; updating the
-architecture diagram and release ownership belongs to their assigned documentation/release owners.
+The exercise flagged three decisions that needed a team owner: timeout and fallback,
+how replacement pricing affects frozen order data, and the notification contract.
+The team subsequently recorded the implemented behavior in
+[issue #490](https://github.com/Commando-swent/Commando/issues/490) and
+[Orders & User Interactions](Orders-and-User-Interactions#replacements-and-skipped-items).
+
+## Example from M3
+
+[PR #688](https://github.com/Commando-swent/Commando/pull/688) used Claude Code to implement
+and document an Android checkout journey and its emulator-only Stripe substitute. The PR records
+local JVM, lint and format checks, explains which checks were left to CI, and received teammate
+approval before merge. The M3 release run on `980880e9` passed the Android, Firebase emulator
+and other CI jobs. The test uses a stand-in for Stripe's servers and exercises app checkout,
+the signed webhook and delivery. Live Stripe sandbox validation is tracked separately.
+
+Sources: [PR checks and review](https://github.com/Commando-swent/Commando/pull/688),
+[M3 CI](https://github.com/Commando-swent/Commando/actions/runs/48727422165) and
+[sandbox checkout follow-up](https://github.com/Commando-swent/Commando/issues/672).
 
 ## M3 documentation contribution
 
-The official [M3 documentation rubric](https://github.com/swent-epfl/public/blob/main/project/M3.md)
-grades the whole team's documentation, not this branch alone.
+The [M3 documentation rubric](https://github.com/swent-epfl/public/blob/main/project/M3.md)
+assesses the team's documentation as a whole. This page covers agent instructions, the contribution
+workflow and examples of verification and human review. The planning exercise covers context
+discovery and test selection. PR #688 covers agent-assisted implementation, CI and teammate approval
+for one feature. Routine use of independent agent reviews and a newcomer completing a contribution
+using only the documentation remain to be demonstrated.
 
-| Belt criterion | What this change establishes | What it does not establish |
-| --- | --- | --- |
-| Yellow | A project-specific `AGENTS.md` now states boundaries, sources and build/test commands. | README, Figma and architecture-diagram quality are owned and assessed elsewhere. |
-| Green | The repository and Wiki document an agentic development pipeline and reusable task checklists. | This branch does not prove routine use or that Figma and architecture drive development. |
-| Blue | The Wiki explains the workflow, human ownership and difficult failure patterns from real reviews. | A planning exercise alone does not prove a solid pipeline operating across implementation and review. |
-| Black | The design includes fresh review contexts, selected verification and feedback loops without new infrastructure. | Newcomer autonomy and an advanced, excellently operated pipeline are not demonstrated; publication and real-task trials remain. |
-
-AI assistance: OpenAI Codex drafted this page from the repository, Wiki and linked review evidence;
-teammate verification and approval are required.
+AI assistance: OpenAI Codex drafted this page and updated the M3 status and examples.
