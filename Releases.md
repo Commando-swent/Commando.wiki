@@ -26,6 +26,8 @@ Source: [CI run 43348346874](https://github.com/Commando-swent/Commando/actions/
 
 ## M3
 
-APK: To be added when M3 is released.
+[Download Commando-M3.apk](https://github.com/Commando-swent/Commando/releases/download/m3/Commando-M3.apk)
+
+Source: [CI run 48727422165](https://github.com/Commando-swent/Commando/actions/runs/48727422165) — `980880e9`.
 
 ---
