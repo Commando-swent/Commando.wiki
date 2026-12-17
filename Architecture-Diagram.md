@@ -1,6 +1,6 @@
 # Architecture Diagram
 
-Reviewed **10 December 2026** against [`main` at `931a4872`](https://github.com/Commando-swent/Commando/tree/931a4872). The diagram shows the app's MVVM layers, the services they use, and what each connection carries.
+Reviewed **17 December 2026** against [`main` at `3dd98934`](https://github.com/Commando-swent/Commando/tree/3dd98934). The diagram shows the app's MVVM layers, the services they use, and what each connection carries.
 
 [![Command'o MVVM architecture and connections](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-overview.png)](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-overview.svg)
 
@@ -22,6 +22,7 @@ The feature boxes cover every feature on `main`: account and profile (sign-in, e
 | ViewModel ↔ Model | Suspend functions return a result type for one-off actions; `Flow` delivers live data from Firestore snapshot listeners, the session cache, location and connectivity. |
 | Model → Firestore or Cloud Functions | The Firestore SDK reads and writes what the security rules let a participant change. Steps that need [trusted code](Orders-and-User-Interactions#trusted-server-steps) go through HTTPS callables. |
 | View → Stripe PaymentSheet → Stripe | A callable returns the client secret; the PaymentSheet confirms the card or TWINT payment with Stripe directly. |
+| Firestore → Cloud Functions (triggers) | Writes start functions without a client call: an order reaching `DELIVERED` sends the Commando's payout, and a resolved problem report releases a payout that was on hold. |
 | Cloud Functions ↔ Stripe and Firestore | Only Cloud Functions hold the Stripe key. Stripe confirms through a signed webhook, and Cloud Functions write the result with the Admin SDK. |
 
 ## More detail

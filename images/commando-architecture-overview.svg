@@ -2,7 +2,7 @@
 <title>Command&#x27;o - MVVM architecture and connections</title><desc>View, ViewModel and Model layers of the Android app, the Android and Stripe SDKs, and the Firebase and Stripe services.</desc>
 <rect width="1600" height="1250" fill="#f7f9fc"/>
 <text x="48.0" y="64.2" font-family="Arial,DejaVu Sans,sans-serif" font-size="36" font-weight="700" fill="#17243a">Command&#x27;o - MVVM architecture and connections</text>
-<text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main 931a4872  |  Reviewed 10 December 2026</text>
+<text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main 3dd98934  |  Reviewed 17 December 2026</text>
 <rect x="48" y="125" width="1036" height="790" rx="16" fill="#f3f6fb" stroke="#566985" stroke-width="2"/>
 <text x="72.0" y="165.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Android app</text>
 <rect x="72" y="180" width="988" height="190" rx="16" fill="#e4f0ff" stroke="#2563a6" stroke-width="2"/>

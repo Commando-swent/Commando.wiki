@@ -9,8 +9,8 @@ import math
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMIT = "931a4872"
-REVIEW_DATE = "10 December 2026"
+COMMIT = "3dd98934"
+REVIEW_DATE = "17 December 2026"
 INK = "#17243a"
 MUTED = "#53647a"
 BLUE = "#2563a6"
