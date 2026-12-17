@@ -13,7 +13,7 @@ Every mechanism below exists to keep one of these two rules.
 
 ```mermaid
 flowchart TD
-    A[Welcome / Log in / Sign up] -->|email + password or Google| B{Campus eligible?<br/>verified @epfl.ch}
+    A[Welcome / Log in / Sign up] -->|email + password or Google| B{Email verified?}
     B -- no --> V[Verify your email<br/>resend · check again · use another email]
     V -->|verified| B
     B -- yes --> C[Admission<br/>record the account on disk]
@@ -25,7 +25,7 @@ flowchart TD
 
 | Layer | What it protects | Where |
 |---|---|---|
-| Campus verification | only verified `@epfl.ch` accounts use the app and write data | `CampusEligibility`, `firestore.rules` (`isCampusVerified`) |
+| Email verification | only accounts with a verified email use the app and write data | `AuthUser.isEmailVerified`, `firestore.rules` (`isVerified`), `functions/src/index.js` |
 | Session identity | a late result or write from the previous account never reaches the next one | `SessionOrderViewModel.currentUserId`, `SessionGuard` |
 | Server confirmation | cached Firestore data is never shown as current | `requireServerConfirmation()`, `Source.SERVER` reads |
 | Session cache | offline screens show only this account's confirmed data | `SessionCache` |
@@ -38,13 +38,12 @@ flowchart TD
 
 - **Sign-in methods.** Email and password, or Google, through Firebase Authentication. `AuthRepository` is the only entry point; `AuthRepositoryFirebase` maps Firebase errors to `AuthException`, and `FakeAuthRepository` is used in tests.
 - **Password reset (#397).** "Forgot password?" sends Firebase's reset email. The confirmation is the same for registered and unknown emails, so the app never reveals whether an account exists. The session is not changed.
-- **Campus verification (#529).** An account is eligible only if its email ends exactly in `@epfl.ch` (any case; `sub.epfl.ch` or `epfl.ch.example.com` are refused) and Firebase reports it as verified. `CampusEligibility` holds the rule in the app:
-  - sign-up and profile email changes refuse other addresses;
-  - signed-in accounts that are not eligible land on "Verify your email" (resend the link, check again, or use another email); a non-campus account can only switch account;
+- **Email verification (#529).** Any email domain can register, but an account enters the app only once Firebase reports its email as verified, for email and Google sign-in alike. `AuthUser.isEmailVerified` is the app's gate:
+  - signed-in accounts that are not verified land on "Verify your email" (resend the link, check again, or use a different email);
   - after "I've verified my email" and at each session start, the app refreshes the ID token, because the rules read `email_verified` from the token.
-- **Security rules mirror it.** `isCampusVerified()` in `firestore.rules` is required for every client create and update. Reads and owners deleting their own data are unchanged, so an unverified legacy account can still remove its data. Never rely on the app check alone.
+- **Security rules and callables mirror it.** `isVerified()` in `firestore.rules` is required for every client create and update, and the Cloud Functions callables check the same token claim. Reads and owners deleting their own data are unchanged, so an unverified account can still remove its data. Never rely on the app check alone.
 
-Details: [README, Password reset and Campus verification](https://github.com/Commando-swent/Commando#password-reset-397).
+Details: [README, Password reset and Email verification](https://github.com/Commando-swent/Commando#email-verification-529).
 
 ## Session management
 
@@ -98,7 +97,7 @@ Otherwise the cache and its queued writes stay, and the reason is logged. Detail
 
 ## Security
 
-- **Firestore rules** decide every access: owners and participants only, campus verification for writes, field-level checks on updates. Emulator tests (`firestoreSecurity` profile) run the real `firestore.rules` for each collection.
+- **Firestore rules** decide every access: owners and participants only, a verified email for writes, field-level checks on updates. Emulator tests (`firestoreSecurity` profile) run the real `firestore.rules` for each collection.
 - **Rules are deployed by hand** (`firebase deploy --only firestore:rules --project command-o`): merging to `main` does not put them online. Check the live rules in the Firebase console before deploying, since a deploy activates everything merged since the last one.
 - **Android backup** excludes app-managed files, the Firebase session and the Firestore cache from backup and device transfer: a restored phone starts signed out. See [docs/android-backup.md](https://github.com/Commando-swent/Commando/blob/main/docs/android-backup.md).
 - **Tests across accounts.** `AccountIsolationJourneyTest` and `OfflineOrderHistoryJourneyTest` sign two accounts in and out on the same device against the Firebase emulators and check that nothing leaks.
@@ -114,7 +113,7 @@ Otherwise the cache and its queued writes stay, and the reason is logged. Detail
 
 | Topic | Code |
 |---|---|
-| Sign-in, reset, verification | `model/authentication/AuthRepository*.kt`, `CampusEligibility.kt`, `ui/auth/` |
+| Sign-in, reset, verification | `model/authentication/AuthRepository*.kt`, `model/authentication/AuthUser.kt`, `ui/auth/` |
 | Session and token refresh | `ui/session/SessionViewModel.kt`, `SessionGuard.kt`, `ui/navigation/SessionDependencies.kt` |
 | Session cache | `data/cache/SessionCache.kt` |
 | Cache purge | `data/cache/FirestoreCachePurger.kt`, `FirestoreWriteGate.kt`, `CachePurgeViewModel` in `ui/navigation/CommandoApp.kt` |

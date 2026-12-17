@@ -55,7 +55,7 @@
 <rect x="48" y="1000" width="290" height="140" rx="16" fill="#e5f4ed" stroke="#28734f" stroke-width="2"/>
 <text x="72.0" y="1040.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Firebase Auth</text>
 <text x="72.0" y="1072.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Email/password, Google</text>
-<text x="72.0" y="1100.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Verified @epfl.ch</text>
+<text x="72.0" y="1100.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Verified email</text>
 <rect x="368" y="1000" width="290" height="140" rx="16" fill="#e5f4ed" stroke="#28734f" stroke-width="2"/>
 <text x="392.0" y="1040.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Cloud Firestore</text>
 <text x="392.0" y="1072.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">App data, live updates</text>

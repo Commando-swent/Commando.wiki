@@ -111,7 +111,7 @@ def overview():
     d.box(1200, 200, 352, 120, "Stripe PaymentSheet", ["Card or TWINT entry", "Stripe Android SDK"], *purple, body=18)
     d.box(1200, 440, 300, 150, "Android services", ["Camera, photo picker", "Location (coarse)", "Connectivity"], *grey, body=18)
     # Backend services.
-    d.box(48, 1000, 290, 140, "Firebase Auth", ["Email/password, Google", "Verified @epfl.ch"], *green, body=18)
+    d.box(48, 1000, 290, 140, "Firebase Auth", ["Email/password, Google", "Verified email"], *green, body=18)
     d.box(368, 1000, 290, 140, "Cloud Firestore", ["App data, live updates", "Security rules"], *green, body=18)
     d.box(778, 1000, 320, 140, "Cloud Functions", ["Trusted order steps", "Payments, refunds, payouts"], *green, body=18)
     d.box(1232, 1000, 320, 140, "Stripe (sandbox)", ["Payments, refunds", "Connect payouts, CHF"], *purple, body=18)
