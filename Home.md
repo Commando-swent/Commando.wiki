@@ -13,18 +13,22 @@ The application is developed using Kotlin, Jetpack Compose and Firebase.
 M1 Figma: [Figma](https://www.figma.com/design/WPmz3r0efh7jF2BQmUTfRt/M1?node-id=0-1&p=f&t=elSITRjIE2IebziF-0).
 M2 Figma: [Figma](https://www.figma.com/design/WPmz3r0efh7jF2BQmUTfRt/M2?node-id=0-1&p=f&t=H1QtgEg6A4jpjSmL-0).
 M3 Figma: [Figma](https://www.figma.com/design/WPmz3r0efh7jF2BQmUTfRt/M3?node-id=0-1&p=f&t=DogNfjxkU8MkfbcH-0).
+
 This wiki documents our:
 
 - [agentic development workflow](Agentic-Development-Workflow)
 - [architecture diagram](Architecture-Diagram)
 - [orders and user interactions](Orders-and-User-Interactions)
 - [authentication and offline architecture](Authentication-and-Offline-Architecture)
-- code review process
-- communication protocol
-- naming conventions
-- Pull Request conventions
+- [Git conventions](Git-Conventions)
+- [code review process](Code-review)
+- [communication protocol and meetings](Communication-Protocol-&-Time-and-Place-Meetings)
+- [naming conventions](Naming-Conventions)
+- [Pull Request description template](PR-Description-Template)
 - [releases](Releases)
-- Scrum Master and Product Owner rotations
+- [Scrum Master and Product Owner rotations](Scrum-Masters-List)
+
+New here? Start with the [README](https://github.com/Commando-swent/Commando#readme) for setup and the app overview, then [`AGENTS.md`](https://github.com/Commando-swent/Commando/blob/main/AGENTS.md) for coding standards and build and test commands.
 
 ## M3 APK
 

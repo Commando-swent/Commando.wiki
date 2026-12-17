@@ -2,7 +2,7 @@
 
 ## Meetings
 
-Stand-up meetings take place every Friday at 9:00, in room CO16.
+The team holds at least two stand-ups a week, outside the Friday meeting with the coaches. At least one of them is in person.
 
 Each stand-up lasts at most 15 minutes. Each team member briefly answers three questions:
 
