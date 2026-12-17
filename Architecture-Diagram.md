@@ -1,6 +1,6 @@
 # Architecture Diagram
 
-Reviewed **17 December 2026** against [`main` at `3dd98934`](https://github.com/Commando-swent/Commando/tree/3dd98934). The diagram shows the app's MVVM layers, the services they use, and what each connection carries.
+Reviewed **18 December 2026** against [`main` at `cf90fe6d`](https://github.com/Commando-swent/Commando/tree/cf90fe6d). The diagram shows the app's MVVM layers, the services they use, and what each connection carries.
 
 [![Command'o MVVM architecture and connections](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-overview.png)](https://raw.githubusercontent.com/wiki/Commando-swent/Commando/images/commando-architecture-overview.svg)
 
@@ -14,16 +14,20 @@ Reviewed **17 December 2026** against [`main` at `3dd98934`](https://github.com/
 
 The feature boxes cover every feature on `main`: account and profile (sign-in, email verification, public name, photo, usual delivery spot, ratings), trips (single and multi-store publishing, discovery, saved searches, earnings), catalogue (search, categories, favourites, carts), orders (checkout, negotiation, replacements, cancellation, history), shopping (checklist, item outcomes, receipts, problem reports), handoff (arrival, delivery progress, closing), chat and in-app notifications, maps (campus map, position sharing, tracking) and payments (Stripe checkout, refunds, payouts).
 
+The [campus map](https://github.com/Commando-swent/Commando/blob/cf90fe6d/app/src/main/java/com/commando/app/ui/map/CampusRoute.kt#L136-L161) loads a bundled walking graph and computes routes locally. The map and directions work offline. Live position updates require connectivity.
+
 ## What the connections add
 
 | Connection | What it carries |
 | --- | --- |
 | View ↔ ViewModel | Screens receive state and named callbacks only; they hold no repository or navigation controller. |
-| ViewModel ↔ Model | Suspend functions return a result type for one-off actions; `Flow` delivers live data from Firestore snapshot listeners, the session cache, location and connectivity. |
+| ViewModel ↔ Model | Suspend functions return a result type for one-off actions; `Flow` delivers live data from Firestore snapshot listeners, location and connectivity. The session cache stores server-confirmed values in memory for synchronous reads. |
+| View → Android services | Credential Manager handles Google sign-in. The camera and photo picker return results through the Activity Result API. Stripe Connect onboarding opens in the browser. |
 | Model → Firestore or Cloud Functions | The Firestore SDK reads and writes what the security rules let a participant change. Steps that need [trusted code](Orders-and-User-Interactions#trusted-server-steps) go through HTTPS callables. |
-| View → Stripe PaymentSheet → Stripe | A callable returns the client secret; the PaymentSheet confirms the card or TWINT payment with Stripe directly. |
-| Firestore → Cloud Functions (triggers) | Writes start functions without a client call: an order reaching `DELIVERED` sends the Commando's payout, and a resolved problem report releases a payout that was on hold. |
-| Cloud Functions ↔ Stripe and Firestore | Only Cloud Functions hold the Stripe key. Stripe confirms through a signed webhook, and Cloud Functions write the result with the Admin SDK. |
+| Firestore → repositories | Snapshot listeners deliver live updates for order chat and shared positions. Repositories expose those updates as flows. |
+| View ↔ Stripe PaymentSheet → Stripe | A callable returns the client secret; the PaymentSheet confirms the card or TWINT payment with Stripe directly. PaymentSheet returns the result to the app, and the checkout ViewModel checks the status with the server. |
+| Firestore → Cloud Functions (triggers) | Delivery triggers a payout eligibility check. Changes to orders, refunds or settlements can resolve a problem report and release a held payout. |
+| Cloud Functions ↔ Stripe and Firestore | Only Cloud Functions hold the Stripe secret key. Stripe confirms through a signed webhook, and Cloud Functions write the result with the Admin SDK. |
 
 ## More detail
 
@@ -44,4 +48,4 @@ python3 diagrams/render_architecture.py
 
 Update the revision and date in the generator, regenerate, and check the images before pushing. Add a feature to an existing box rather than adding a box per feature.
 
-Diagram and text written with Claude Code and checked against the revision above. Tracked in [#527](https://github.com/Commando-swent/Commando/issues/527), [#608](https://github.com/Commando-swent/Commando/issues/608) and [#662](https://github.com/Commando-swent/Commando/issues/662).
+Diagram and text written with Claude Code and updated with OpenAI Codex against the revision above. Tracked in [#527](https://github.com/Commando-swent/Commando/issues/527), [#608](https://github.com/Commando-swent/Commando/issues/608) [#662](https://github.com/Commando-swent/Commando/issues/662) and [#830](https://github.com/Commando-swent/Commando/issues/830).

@@ -2,7 +2,7 @@
 <title>Command&#x27;o - MVVM architecture and connections</title><desc>View, ViewModel and Model layers of the Android app, the Android and Stripe SDKs, and the Firebase and Stripe services.</desc>
 <rect width="1600" height="1250" fill="#f7f9fc"/>
 <text x="48.0" y="64.2" font-family="Arial,DejaVu Sans,sans-serif" font-size="36" font-weight="700" fill="#17243a">Command&#x27;o - MVVM architecture and connections</text>
-<text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main 3dd98934  |  Reviewed 17 December 2026</text>
+<text x="48.0" y="101.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#53647a">Runtime on main cf90fe6d  |  Reviewed 18 December 2026</text>
 <rect x="48" y="125" width="1036" height="790" rx="16" fill="#f3f6fb" stroke="#566985" stroke-width="2"/>
 <text x="72.0" y="165.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Android app</text>
 <rect x="72" y="180" width="988" height="190" rx="16" fill="#e4f0ff" stroke="#2563a6" stroke-width="2"/>
@@ -13,8 +13,8 @@
 <text x="120.0" y="332.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">per-account wiring</text>
 <rect x="386" y="232" width="420" height="120" rx="16" fill="#ffffff" stroke="#2563a6" stroke-width="2"/>
 <text x="410.0" y="272.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Feature screens</text>
-<text x="410.0" y="304.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Account, profile, trips, catalogue</text>
-<text x="410.0" y="332.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">orders, shopping, chat, maps</text>
+<text x="410.0" y="304.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Account, profile, trips, catalogue, maps</text>
+<text x="410.0" y="332.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">orders, shopping, chat, notifications</text>
 <rect x="826" y="232" width="210" height="120" rx="16" fill="#ffffff" stroke="#2563a6" stroke-width="2"/>
 <text x="850.0" y="272.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Shared UI</text>
 <text x="850.0" y="304.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Components, theme</text>
@@ -47,11 +47,12 @@
 <text x="1224.0" y="240.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Stripe PaymentSheet</text>
 <text x="1224.0" y="272.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Card or TWINT entry</text>
 <text x="1224.0" y="300.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Stripe Android SDK</text>
-<rect x="1200" y="440" width="300" height="150" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
+<rect x="1200" y="440" width="300" height="178" rx="16" fill="#edf1f8" stroke="#566985" stroke-width="2"/>
 <text x="1224.0" y="480.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Android services</text>
 <text x="1224.0" y="512.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Camera, photo picker</text>
-<text x="1224.0" y="540.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Location (coarse)</text>
-<text x="1224.0" y="568.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Connectivity</text>
+<text x="1224.0" y="540.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Coarse location, network</text>
+<text x="1224.0" y="568.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Credential Manager</text>
+<text x="1224.0" y="596.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Browser for Stripe Connect</text>
 <rect x="48" y="1000" width="290" height="140" rx="16" fill="#e5f4ed" stroke="#28734f" stroke-width="2"/>
 <text x="72.0" y="1040.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#17243a">Firebase Auth</text>
 <text x="72.0" y="1072.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#17243a">Email/password, Google</text>
@@ -88,27 +89,35 @@
 <polygon points="560.0,630.0 566.1,642.6 553.9,642.6" fill="#2563a6"/>
 <rect x="534.0" y="650" width="52.0" height="25" fill="#f7f9fc"/>
 <text x="541.0" y="668.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#2563a6">Flow</text>
-<polyline points="1060,260 1200,260" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="1200.0,260.0 1187.4,266.1 1187.4,253.9" fill="#53647a"/>
-<rect x="1075.0" y="225" width="110.0" height="25" fill="#f7f9fc"/>
-<text x="1082.0" y="243.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">client secret</text>
+<polyline points="1060,239 1200,239" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="1200.0,239.0 1187.4,245.1 1187.4,232.9" fill="#53647a"/>
+<rect x="1075.0" y="207" width="110.0" height="25" fill="#f7f9fc"/>
+<text x="1082.0" y="225.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">client secret</text>
+<polyline points="1200,280 1060,280" fill="none" stroke="#2563a6" stroke-width="3"/>
+<polygon points="1060.0,280.0 1072.6,273.9 1072.6,286.1" fill="#2563a6"/>
+<rect x="1101.0" y="287" width="58.0" height="25" fill="#f7f9fc"/>
+<text x="1108.0" y="305.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#2563a6">result</text>
 <polyline points="1060,340 1290,340 1290,440" fill="none" stroke="#53647a" stroke-width="3"/>
 <polygon points="1290.0,440.0 1283.9,427.4 1296.1,427.4" fill="#53647a"/>
-<rect x="1209.5" y="379" width="161.0" height="25" fill="#f7f9fc"/>
-<text x="1216.5" y="397.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Activity Result API</text>
-<polyline points="1060,812 1350,812 1350,590" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="1350.0,590.0 1356.1,602.6 1343.9,602.6" fill="#53647a"/>
+<rect x="1219.0" y="379" width="142.0" height="25" fill="#f7f9fc"/>
+<text x="1226.0" y="397.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Android UI APIs</text>
+<polyline points="1060,812 1350,812 1350,618" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="1350.0,618.0 1356.1,630.6 1343.9,630.6" fill="#53647a"/>
 <rect x="1290.5" y="687" width="119.0" height="25" fill="#f7f9fc"/>
 <text x="1297.5" y="705.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Android APIs</text>
 <polyline points="193,890 193,1000" fill="none" stroke="#53647a" stroke-width="3"/>
 <polygon points="193.0,1000.0 186.9,987.4 199.1,987.4" fill="#53647a"/>
 <rect x="146.5" y="952" width="93.0" height="25" fill="#f7f9fc"/>
 <text x="153.5" y="970.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Auth SDK</text>
-<polyline points="430,890 430,1000" fill="none" stroke="#53647a" stroke-width="3"/>
-<polygon points="430.0,1000.0 423.9,987.4 436.1,987.4" fill="#53647a"/>
-<rect x="366.5" y="952" width="127.0" height="25" fill="#f7f9fc"/>
-<text x="373.5" y="970.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Firestore SDK</text>
-<polyline points="510,890 510,945 938,945 938,1000" fill="none" stroke="#53647a" stroke-width="3"/>
+<polyline points="390,890 390,1000" fill="none" stroke="#53647a" stroke-width="3"/>
+<polygon points="390.0,1000.0 383.9,987.4 396.1,987.4" fill="#53647a"/>
+<rect x="326.5" y="952" width="127.0" height="25" fill="#f7f9fc"/>
+<text x="333.5" y="970.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Firestore SDK</text>
+<polyline points="550,1000 550,890" fill="none" stroke="#2563a6" stroke-width="3"/>
+<polygon points="550.0,890.0 556.1,902.6 543.9,902.6" fill="#2563a6"/>
+<rect x="486.0" y="952" width="128.0" height="25" fill="#f7f9fc"/>
+<text x="493.0" y="970.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#2563a6">live snapshots</text>
+<polyline points="670,890 670,945 938,945 938,1000" fill="none" stroke="#53647a" stroke-width="3"/>
 <polygon points="938.0,1000.0 931.9,987.4 944.1,987.4" fill="#53647a"/>
 <rect x="824.5" y="957" width="227.0" height="25" fill="#f7f9fc"/>
 <text x="831.5" y="975.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">HTTPS callable + ID token</text>
@@ -132,6 +141,6 @@
 <polygon points="1098.0,1100.0 1110.6,1093.9 1110.6,1106.1" fill="#2563a6"/>
 <rect x="1122.0" y="1105" width="86.0" height="25" fill="#f7f9fc"/>
 <text x="1129.0" y="1123.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#2563a6">webhook</text>
-<text x="48.0" y="1185.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Grey arrows: calls, pointing from the caller to what it depends on. Blue arrows: data sent back asynchronously.</text>
-<text x="48.0" y="1213.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Each layer and service appears once. Flows and rules are documented on the linked wiki pages.</text>
+<text x="48.0" y="1185.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">Grey arrows show calls. Blue arrows show results, live updates and events.</text>
+<text x="48.0" y="1213.1" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#53647a">The map uses bundled OpenStreetMap data. The app computes walking routes on the device, even offline.</text>
 </svg>
