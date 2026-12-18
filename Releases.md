@@ -30,4 +30,12 @@ Source: [CI run 43348346874](https://github.com/Commando-swent/Commando/actions/
 
 Source: [CI run 48727422165](https://github.com/Commando-swent/Commando/actions/runs/48727422165) — `980880e9`.
 
+### Sprint 10 build
+
+[Download the signed Sprint 10 APK](https://github.com/Commando-swent/Commando/actions/runs/50237222559/artifacts/17200701624) · [CI run 50237222559](https://github.com/Commando-swent/Commando/actions/runs/50237222559)
+
+Built from `main` at `e58b78e1` on 18 December 2026. This build includes [PR #832](https://github.com/Commando-swent/Commando/pull/832) and the Sprint 10 changes already merged into `main`.
+
+Sign in to GitHub to download `commando-apk.zip`, then extract `app-debug.apk`.
+
 ---

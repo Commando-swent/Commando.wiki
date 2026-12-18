@@ -32,5 +32,11 @@ New here? Start with the [README](https://github.com/Commando-swent/Commando#rea
 
 ## M3 APK
 
+[Download the latest Sprint 10 APK](https://github.com/Commando-swent/Commando/actions/runs/50237222559/artifacts/17200701624) · [CI build from `e58b78e1`](https://github.com/Commando-swent/Commando/actions/runs/50237222559) · [Release notes](Releases#sprint-10-build)
+
+Sign in to GitHub to download `commando-apk.zip`, then extract `app-debug.apk`.
+
+Original M3 release
+
 [Download Commando-M3.apk](https://github.com/Commando-swent/Commando/releases/download/m3/Commando-M3.apk) ·
 [CI build from `980880e9`](https://github.com/Commando-swent/Commando/actions/runs/48727422165) · [Release notes](Releases#m3)
